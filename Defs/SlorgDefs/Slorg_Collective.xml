@@ -66,6 +66,11 @@
 		<adaptationFadeDays>1</adaptationFadeDays>
 
 		<!-- Linked nanoprobes cure these (plus anything the game marks chronic). -->
+		<!-- Unlinked nanoprobe carriers (freed queens, disconnected and bound drones) clear one of these
+		     every few days on average. Linked drones clear them all at once. -->
+		<nanoprobeSlowCureMtbDays>3</nanoprobeSlowCureMtbDays>
+		<!-- ...and replace one lost body part with a Slorg prosthetic every couple of days. Linked drones do it at once. -->
+		<nanoprobeLimbMtbDays>2</nanoprobeLimbMtbDays>
 		<nanoprobeCures>
 			<li>Alzheimers</li>
 			<li>Dementia</li>

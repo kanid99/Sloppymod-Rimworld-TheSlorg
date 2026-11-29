@@ -182,6 +182,10 @@ namespace TheSlorg
                     SlorgUtility.MakeFemale(pawn);
                 }
                 SlorgImplants.UpdateSkillBonus(pawn);
+                if (!SlorgUtility.IsLinkedDrone(pawn))
+                {
+                    SlorgUtility.NanoprobeSlowHeal(pawn, SlorgDefOf.Slorg_Collective.refreshIntervalTicks);
+                }
                 if (pawn.Faction != null && pawn.Faction.IsPlayer && !pawn.IsPrisoner && SlorgUtility.HasLinkGene(pawn)
                     && !pawn.health.hediffSet.HasHediff(SlorgDefOf.Slorg_NanoprobeInfection)
                     && !CaptiveQueen.IsBound(pawn))

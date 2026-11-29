@@ -288,13 +288,69 @@ namespace TheSlorg
             {
                 return;
             }
-            List<HediffDef> cures = SlorgDefOf.Slorg_Collective.nanoprobeCures;
             foreach (Hediff hediff in pawn.health.hediffSet.hediffs.ToList())
             {
-                if (hediff.def.chronic || cures.Contains(hediff.def))
+                if (IsNanoprobeCurable(hediff))
                 {
                     pawn.health.RemoveHediff(hediff);
                 }
+            }
+            // Capped, in case a part ever refuses to come back.
+            for (int i = 0; i < 20 && ReplaceLostPart(pawn); i++)
+            {
+            }
+        }
+
+        public static bool IsNanoprobeCurable(Hediff hediff)
+        {
+            return hediff.def.chronic || SlorgDefOf.Slorg_Collective.nanoprobeCures.Contains(hediff.def);
+        }
+
+        /// <summary>Replaces one lost body part (the whole lost limb, not each finger) with a Slorg prosthetic.</summary>
+        public static bool ReplaceLostPart(Pawn pawn)
+        {
+            Hediff_MissingPart missing = pawn.health.hediffSet.GetMissingPartsCommonAncestors().FirstOrDefault();
+            if (missing?.Part == null)
+            {
+                return false;
+            }
+            BodyPartRecord part = missing.Part;
+            pawn.health.RestorePart(part);
+            pawn.health.AddHediff(SlorgDefOf.Slorg_Prosthetic, part);
+            return true;
+        }
+
+        /// <summary>
+        /// Without the hive behind them, a carrier's nanoprobes work slowly: now and then they clear one chronic
+        /// condition. Called each collective refresh, which runs every <paramref name="intervalTicks"/>.
+        /// </summary>
+        public static void NanoprobeSlowHeal(Pawn pawn, int intervalTicks)
+        {
+            if (pawn?.genes == null || pawn.Dead || !pawn.genes.HasActiveGene(SlorgDefOf.Slorg_Nanoprobes))
+            {
+                return;
+            }
+            Hediff_MissingPart lost = pawn.health.hediffSet.GetMissingPartsCommonAncestors().FirstOrDefault();
+            if (lost?.Part != null && Rand.MTBEventOccurs(SlorgDefOf.Slorg_Collective.nanoprobeLimbMtbDays, GenDate.TicksPerDay, intervalTicks))
+            {
+                string partLabel = lost.Part.Label;
+                ReplaceLostPart(pawn);
+                if (pawn.Faction != null && pawn.Faction.IsPlayer)
+                {
+                    Messages.Message($"{pawn.LabelShortCap}'s nanoprobes have built a Slorg prosthetic to replace their lost {partLabel}.", pawn, MessageTypeDefOf.PositiveEvent);
+                }
+            }
+
+            Hediff target = pawn.health.hediffSet.hediffs.FirstOrDefault(IsNanoprobeCurable);
+            if (target == null || !Rand.MTBEventOccurs(SlorgDefOf.Slorg_Collective.nanoprobeSlowCureMtbDays, GenDate.TicksPerDay, intervalTicks))
+            {
+                return;
+            }
+            string label = target.LabelBaseCap;
+            pawn.health.RemoveHediff(target);
+            if (pawn.Faction != null && pawn.Faction.IsPlayer)
+            {
+                Messages.Message($"{pawn.LabelShortCap}'s nanoprobes have cleared their {label.ToLower()}.", pawn, MessageTypeDefOf.PositiveEvent);
             }
         }
 

@@ -87,6 +87,14 @@ namespace TheSlorg
         public List<float> adaptationResistance = new List<float> { 0.3f, 0.55f, 0.75f };
         public float adaptationFadeDays = 1f;
 
+        /// <summary>Unlinked carriers of the nanoprobes gene (freed queens, disconnected and bound drones) clear one
+        /// chronic condition this often on average, in days. Linked drones are cleared at once.</summary>
+        public float nanoprobeSlowCureMtbDays = 3f;
+
+        /// <summary>The same carriers replace one lost body part with a Slorg prosthetic this often on average, in days.
+        /// Linked drones replace lost parts at once.</summary>
+        public float nanoprobeLimbMtbDays = 2f;
+
         /// <summary>Conditions nanoprobes cure in linked drones, on top of anything marked chronic.</summary>
         public List<HediffDef> nanoprobeCures = new List<HediffDef>();
 

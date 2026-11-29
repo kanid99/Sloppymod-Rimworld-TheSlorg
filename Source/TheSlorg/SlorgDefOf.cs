@@ -16,6 +16,7 @@ namespace TheSlorg
         public static GeneDef Slorg_HiveSovereign;
         public static GeneDef Slorg_Severed;
         public static GeneDef Slorg_LiberatedSovereign;
+        public static GeneDef Slorg_Nanoprobes;
 
         public static HediffDef Slorg_CollectiveLinkHediff;
         public static HediffDef Slorg_NanoprobeInfection;
@@ -25,6 +26,7 @@ namespace TheSlorg
         public static HediffDef Slorg_QueenSuppression;
         public static HediffDef Slorg_ControlImplant;
         public static HediffDef Slorg_ImplantGrowth;
+        public static HediffDef Slorg_Prosthetic;
 
         public static JobDef Slorg_SecretInject;
         public static JobDef Slorg_SuppressQueen;

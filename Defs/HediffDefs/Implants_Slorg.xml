@@ -13,6 +13,25 @@
 		<keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
 	</HediffDef>
 
+	<!-- Grown by nanoprobes to replace any lost body part. Works as well as the original. Not a removable implant:
+	     it's the body part now. -->
+	<HediffDef>
+		<defName>Slorg_Prosthetic</defName>
+		<label>Slorg prosthetic</label>
+		<labelNoun>a Slorg prosthetic</labelNoun>
+		<description>A replacement body part of dark alloy, cabling and nanoprobe-grown tissue, built by Slorg nanoprobes where the original was lost. It works as well as the original did.</description>
+		<hediffClass>Hediff_AddedPart</hediffClass>
+		<defaultLabelColor>(0.55, 0.9, 0.6)</defaultLabelColor>
+		<isBad>false</isBad>
+		<countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
+		<everCurableByItem>false</everCurableByItem>
+		<addedPartProps>
+			<solid>true</solid>
+			<partEfficiency>1.0</partEfficiency>
+			<betterThanNatural>false</betterThanNatural>
+		</addedPartProps>
+	</HediffDef>
+
 	<!-- Vision -->
 	<HediffDef ParentName="Slorg_ImplantBase">
 		<defName>Slorg_OcularImplant</defName>

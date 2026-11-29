@@ -136,6 +136,19 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 - [ ] Kill the drone that provides a skill. You get a *"collective has lost…"* message, and the others drop.
 - [ ] Hover the collective link label. It shows the drone count and *queen present* when she's there.
 
+## 4a. Nanoprobe healing
+
+**How it works**
+- **Linked drones** (and anyone the moment they complete assimilation): every chronic condition is cleared, and every lost body part is replaced with a **Slorg prosthetic** (a whole lost arm becomes one prosthetic arm, not a pile of fingers). It happens within a few seconds.
+- **Unlinked carriers of the nanoprobes gene** (freed queens, disconnected drones, drones bound to a queen): slowly. On average one chronic condition every **3 days** (`nanoprobeSlowCureMtbDays`) and one lost part every **2 days** (`nanoprobeLimbMtbDays`), with a message for your pawns.
+- Cured conditions: anything the game marks chronic, plus the `nanoprobeCures` list (Alzheimer's, dementia, cataracts, bad back, frailty, artery blockage, asthma, carcinoma).
+- The prosthetic works as well as the original part and isn't a removable implant: it's simply their body part now. Setting a drone free doesn't remove it.
+
+**Test:**
+- [ ] Give a freed queen or disconnected drone a bad back (dev: add hediff). Within a few in-game days it's cleared with a message.
+- [ ] Shoot off a disconnected drone's arm (or use the dev tool to remove a part). Within a couple of days it has *Slorg prosthetic* on that arm and full use of it.
+- [ ] Remove a part from an enemy drone during a raid: the prosthetic appears within seconds.
+
 ## 4b. Designations and adaptive physiology
 
 **How it works**
