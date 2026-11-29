@@ -376,7 +376,7 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 | **Assimilation tubules** | Hand | Tubule stab (3 plus 10 neural shock). Infections start at 15% (well into stage 1). | none | 2 wounds |
 | **Beam emitter** | Arm | **Disruptor beam** ability: 22 neural shock, range 25, 4 s cooldown. Drones fire it at the nearest enemy in sight. | Green bolt | 3 wounds |
 | **Plasma emitter** | Arm | **Plasma lance** ability: 26 burn, 70% armor penetration, range 30, 5 s cooldown. **Lethal.** | Orange bolt | 3 wounds |
-| **Neural lash** | Arm | Melee: 9 blunt plus 18 neural shock. Used automatically in melee, strongly preferred over fists (no button, like a power claw). | none | 3 wounds |
+| **Neural lash** | Arm | Melee: 9 blunt plus 18 neural shock. Used automatically in melee (no button, like a power claw). A pawn with a Slorg melee implant **never uses bare fists**: every unarmed hit is the lash or tubules. | none | 3 wounds |
 | **Tactical cortex** | Brain | **+4 Shooting, +4 Melee** (on top of collective skills), +4 melee dodge | none | 2 wounds on the head, 10% death |
 
 What each pawn kind gets:

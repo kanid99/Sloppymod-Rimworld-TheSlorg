@@ -276,6 +276,35 @@ namespace TheSlorg
         }
     }
 
+    /// <summary>
+    /// A pawn with a Slorg melee implant (neural lash, tubules) fights with it, not with bare fists. The game picks
+    /// melee attacks by base damage and ignores the neural shock, so left alone it mostly chooses punches.
+    /// Weapon attacks are kept.
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn_MeleeVerbs), nameof(Pawn_MeleeVerbs.GetUpdatedAvailableVerbsList))]
+    public static class Pawn_MeleeVerbs_GetUpdatedAvailableVerbsList_Patch
+    {
+        private static bool IsSlorgMelee(VerbEntry entry)
+        {
+            return entry.IsMeleeAttack && SlorgImplants.IsSlorgImplant(entry.verb?.HediffSource);
+        }
+
+        private static bool IsNaturalAttack(VerbEntry entry)
+        {
+            Verb verb = entry.verb;
+            return verb != null && verb.EquipmentSource == null && verb.HediffSource == null && verb.TerrainSource == null;
+        }
+
+        public static void Postfix(List<VerbEntry> __result)
+        {
+            if (__result == null || !__result.Any(IsSlorgMelee))
+            {
+                return;
+            }
+            __result.RemoveAll(IsNaturalAttack);
+        }
+    }
+
     // ---------------------------------------------------------------- Shield emitter
 
     public class HediffCompProperties_SlorgShield : HediffCompProperties
