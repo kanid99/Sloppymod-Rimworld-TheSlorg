@@ -258,8 +258,12 @@
 						<capacities>
 							<li>Blunt</li>
 						</capacities>
-						<power>5</power>
+						<power>9</power>
 						<cooldownTime>1.6</cooldownTime>
+						<!-- Melee attacks are picked by base damage, which ignores the neural shock below, so without
+						     this pawns would punch instead. -->
+						<chanceFactor>4</chanceFactor>
+						<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
 						<extraMeleeDamages>
 							<li>
 								<def>Slorg_NeuralShock</def>
