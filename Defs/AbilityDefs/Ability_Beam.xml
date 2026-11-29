@@ -85,4 +85,32 @@
 		</projectile>
 	</ThingDef>
 
+	<!-- Granted by the transwarp coil: jump to a spot on the same map. No line of sight needed. -->
+	<AbilityDef>
+		<defName>Slorg_TranswarpJump</defName>
+		<label>transwarp jump</label>
+		<description>Fold space through the transwarp coil and reappear at a chosen spot up to 40 cells away, even past walls. It can't reach into unexplored space.</description>
+		<iconPath>UI/Abilities/Slorg_TranswarpJump</iconPath>
+		<cooldownTicksRange>7500</cooldownTicksRange>
+		<hostile>false</hostile>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<aiCanUse>false</aiCanUse>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<range>40</range>
+			<warmupTime>0.5</warmupTime>
+			<requireLineOfSight>false</requireLineOfSight>
+			<drawAimPie>false</drawAimPie>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetPawns>false</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetSelf>false</canTargetSelf>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="TheSlorg.CompProperties_AbilityTranswarp" />
+		</comps>
+	</AbilityDef>
+
 </Defs>

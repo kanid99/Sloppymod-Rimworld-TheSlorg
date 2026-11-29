@@ -83,7 +83,10 @@ namespace TheSlorg
             {
                 return new List<ImplantEntry>();
             }
-            return set.implants
+            // Queen-only implants that raid queens don't come with.
+            List<ImplantEntry> options = set.implants.ToList();
+            options.Add(new ImplantEntry { hediff = SlorgDefOf.Slorg_TranswarpCoil, part = BodyPartDefOf.Torso });
+            return options
                 .Where(e => e.hediff != null && e.hediff != SlorgDefOf.Slorg_ControlImplant)
                 .Where(e => !pawn.health.hediffSet.HasHediff(e.hediff))
                 .Where(e => e.part == null || pawn.health.hediffSet.GetNotMissingParts().Any(p => p.def == e.part))

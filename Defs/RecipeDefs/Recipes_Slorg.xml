@@ -302,4 +302,15 @@
 		</skillRequirements>
 	</RecipeDef>
 
+	<RecipeDef ParentName="Slorg_RemoveImplantBase">
+		<defName>Slorg_RemoveTranswarpCoil</defName>
+		<label>cut out transwarp coil</label>
+		<description>Cut the Slorg transwarp coil out of the patient. The implant is destroyed, and the patient will be badly hurt.</description>
+		<jobString>Cutting out transwarp coil.</jobString>
+		<removesHediff>Slorg_TranswarpCoil</removesHediff>
+		<skillRequirements>
+			<Medicine>8</Medicine>
+		</skillRequirements>
+	</RecipeDef>
+
 </Defs>

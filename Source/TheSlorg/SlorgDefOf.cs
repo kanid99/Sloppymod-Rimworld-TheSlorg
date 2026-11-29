@@ -28,6 +28,7 @@ namespace TheSlorg
         public static HediffDef Slorg_ImplantGrowth;
         public static HediffDef Slorg_Prosthetic;
         public static HediffDef Slorg_CollectiveImplant;
+        public static HediffDef Slorg_TranswarpCoil;
         public static HediffDef Slorg_QueenLinkHediff;
 
         public static JobDef Slorg_SecretInject;

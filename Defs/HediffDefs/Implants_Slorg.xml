@@ -48,6 +48,26 @@
 		<keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
 	</HediffDef>
 
+	<!-- Queen-only, grown with Grow implant: a short-range personal teleport on the same map. -->
+	<HediffDef ParentName="Slorg_ImplantBase">
+		<hediffClass>HediffWithComps</hediffClass>
+		<defName>Slorg_TranswarpCoil</defName>
+		<label>transwarp coil</label>
+		<labelNoun>a transwarp coil</labelNoun>
+		<description>A coil of exotic conduits wound through the chest, able to fold space around the body for an instant. It lets a queen jump to a nearby spot, even past walls: a quick escape or a sneak attack.</description>
+		<comps>
+			<li Class="HediffCompProperties_GiveAbility">
+				<abilityDef>Slorg_TranswarpJump</abilityDef>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgImplantExtension">
+				<removalWounds>3</removalWounds>
+				<removalWoundSize>4~8</removalWoundSize>
+			</li>
+		</modExtensions>
+	</HediffDef>
+
 	<!-- Vision -->
 	<HediffDef ParentName="Slorg_ImplantBase">
 		<defName>Slorg_OcularImplant</defName>
