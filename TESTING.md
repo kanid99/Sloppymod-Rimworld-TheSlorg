@@ -266,7 +266,7 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
   - **Targets:** downed people, or your own colonists, prisoners and slaves. It won't work on Slorg, on bound drones, or on anyone with a nanoprobe infection (cure them first).
   - The target becomes a **full drone at once**: drone genes and implants, hairless, a designation, chronic conditions healed. They drop all clothes and gear. They join the colony **bound to her** (no mental breaks), and the collective never burns them out.
   - Converting a downed pawn from a non-hostile faction costs **40 goodwill** with that faction.
-  - She can hold **6** drones (`freedQueenMaxDrones`).
+  - How many drones she can hold depends on her **collective implant** (section 5i). Without it she can't hold any.
 - **Set a drone free** (button on the queen) lists her drones. Picking one:
   - removes their Slorg implants **without wounds**, and restores their **original xenotype, genes, hair, beard and name**;
   - returns them to **where they were**: a colonist stays a colonist; a prisoner or slave goes back to being your prisoner or slave; anyone else rejoins their old faction and heads for the map edge (an enemy is an enemy again).
@@ -279,7 +279,7 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 - [ ] Inject a prisoner, and a downed raider. Both join the colony as drones.
 - [ ] Try a healthy enemy or a Slorg: refused with a message.
 - [ ] **Set a drone free** on each: the colonist is back to normal (name, xenotype, hair, no implants, no wounds) and still a colonist; the prisoner is a prisoner again; the raider rejoins their faction and runs for the edge.
-- [ ] Inject 6, then try a 7th: refused.
+- [ ] Fill her collective to its limit, then try one more: refused.
 - [ ] Kill the queen with drones around: they become disconnected drones and stay friendly.
 
 ## 5f. Queen gender and implant growth
@@ -323,6 +323,34 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 - [ ] Freed queen's needs tab: *free at last* +20.
 - [ ] Enemy queen (raid): her needs tab shows *one with the collective* +30 and no negative thoughts.
 - [ ] Down a wild man and use **Inject nanoprobes** on him with your freed queen: it works.
+
+## 5i. The freed queen's collective
+
+**How it works**
+- **The collective implant** (queen only, on the brain): grown with **Grow implant**. The menu shows *The collective, level 1* or *Expand the collective to level N*, with drone count, risk, psylink and time (12 h × the level being grown, `collectiveGrowthHoursPerLevel`).
+
+  | Level | Drones | Risk of losing herself (full collective) |
+  |---|---|---|
+  | 0 (no implant) | 0 | none |
+  | 1 | 3 | none |
+  | 2 | 6 | ~2.5% a day |
+  | 3 | 10 | ~5% a day |
+  | 4 | 15 | ~10% a day |
+  | 5 | 20 | ~18% a day |
+
+  Up to **3 drones** there's never any risk. Past that, the risk scales with how full the collective is (half the extra slots filled = half the listed risk). The implant's tooltip shows her current drones and risk. Tuning: `collectiveLevelDrones`, `collectiveSafeDrones`, `collectiveSuccumbMtbDays`.
+- **Psylink:** each level grown also gives her **+1 psylink level** (Royalty, `collectiveGrantsPsylink`). With Vanilla Psycasts Expanded, that's a point to spend on its paths.
+- **Shared mind:** while she holds at least one drone, she and her drones share the **best skill level** among them (her included). Messages say when the collective gains or loses a skill.
+- **Link boosts** (*queen's collective (N minds)* on everyone's health tab; minds on the same map, the queen counting +2): 1-4 small (+5% work), 5+ growing (+10% work, +10% learning, +5% consciousness), 9+ strong (+15% work, +20% learning, +10% consciousness, +5% manipulation), 15+ great (+25% work, +30% learning, +15% consciousness, +10% manipulation and moving).
+- **Losing herself:** she becomes a hive queen again (*Slorg queen* xenotype) at the head of a **brand new Slorg faction**, and she and all her drones turn hostile on the spot (*A new hive is born* letter). Their old lives can't be restored by setting them free any more. **Kill or capture her and the new hive is defeated** for good: no successor.
+- Freed queens from before this build keep any drones they already had, but need the implant to make more.
+
+**Test:**
+- [ ] Freed queen without the implant: **Inject nanoprobes** is refused with a message about the collective implant.
+- [ ] **Grow implant → The collective, level 1** (12 h). Letter on completion, *the collective (level 1)* on her brain, psylink +1.
+- [ ] Inject 3 drones: her tooltip shows risk *none*. Each member has *queen's collective (N minds)*. A drone's skills tab matches the best of the group.
+- [ ] Expand to level 2, inject a 4th+ drone: the tooltip now shows a daily risk.
+- [ ] Dev: lower `collectiveSuccumbMtbDays` to 0.1 (or wait) to see her succumb: new faction, everyone hostile, letter. Kill her: *The rogue hive is gone*.
 
 ## 6. Sever link surgery (freeing drones)
 

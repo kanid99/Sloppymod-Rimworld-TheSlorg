@@ -22,6 +22,7 @@ namespace TheSlorg
         private Dictionary<Pawn, int> queenSummonReady = new Dictionary<Pawn, int>();
         private List<Faction> unicomplexRevealed = new List<Faction>();
         internal List<SlorgAdaptation> adaptations = new List<SlorgAdaptation>();
+        private List<Faction> rogueHives = new List<Faction>();
         private List<Pawn> tmpSummonKeys;
         private List<int> tmpSummonValues;
 
@@ -30,6 +31,7 @@ namespace TheSlorg
         private readonly Dictionary<Pawn, SlorgCollective> droneLookup = new Dictionary<Pawn, SlorgCollective>();
         private readonly Dictionary<Faction, Map> lastQueenMap = new Dictionary<Faction, Map>();
         private readonly HashSet<Pawn> activePawns = new HashSet<Pawn>();
+        private readonly Dictionary<Pawn, SlorgCollective> queenCollectives = new Dictionary<Pawn, SlorgCollective>();
         private bool announceChanges;
 
         private List<Faction> tmpQueenKeys;
@@ -246,6 +248,88 @@ namespace TheSlorg
                 AnnounceSkillChanges(before, collective);
                 ApplyToDrones(collective);
             }
+
+            RefreshQueenCollectives();
+        }
+
+        /// <summary>
+        /// A freed queen and the drones she holds share one mind: the best skill level among them, and link boosts
+        /// that grow with their number. Each refresh may also be the one where she loses herself in them.
+        /// </summary>
+        private void RefreshQueenCollectives()
+        {
+            Dictionary<Pawn, SlorgCollective> previousQueens = new Dictionary<Pawn, SlorgCollective>(queenCollectives);
+            queenCollectives.Clear();
+            HashSet<Pawn> linked = new HashSet<Pawn>();
+            int interval = SlorgDefOf.Slorg_Collective.refreshIntervalTicks;
+
+            foreach (Pawn queen in activePawns.Where(FreedQueen.IsPlayerQueen).ToList())
+            {
+                List<Pawn> drones = FreedQueen.DronesOf(queen);
+                if (drones.Count == 0)
+                {
+                    continue;
+                }
+                List<Pawn> members = new List<Pawn> { queen };
+                members.AddRange(drones);
+                SlorgCollective collective = new SlorgCollective(queen.Faction) { queenMap = queen.MapHeld };
+                collective.drones.AddRange(members);
+                queenCollectives[queen] = collective;
+                foreach (Pawn member in members)
+                {
+                    droneLookup[member] = collective;
+                    linked.Add(member);
+                }
+                GatherKnowledge(collective);
+                previousQueens.TryGetValue(queen, out SlorgCollective before);
+                AnnounceQueenSkillChanges(queen, before, collective);
+
+                foreach (Pawn member in members)
+                {
+                    Hediff link = member.health.hediffSet.GetFirstHediffOfDef(SlorgDefOf.Slorg_QueenLinkHediff)
+                        ?? member.health.AddHediff(SlorgDefOf.Slorg_QueenLinkHediff);
+                    link.Severity = QueenCollective.LinkStrength(member, queen, members);
+                }
+            }
+
+            foreach (Pawn pawn in activePawns)
+            {
+                if (!linked.Contains(pawn))
+                {
+                    Hediff stale = pawn.health?.hediffSet?.GetFirstHediffOfDef(SlorgDefOf.Slorg_QueenLinkHediff);
+                    if (stale != null)
+                    {
+                        pawn.health.RemoveHediff(stale);
+                    }
+                }
+            }
+
+            foreach (Pawn queen in queenCollectives.Keys.ToList())
+            {
+                QueenCollective.CheckSuccumb(queen, interval);
+            }
+        }
+
+        private void AnnounceQueenSkillChanges(Pawn queen, SlorgCollective before, SlorgCollective after)
+        {
+            if (!announceChanges || before == null)
+            {
+                return;
+            }
+            foreach (SkillDef skill in DefDatabase<SkillDef>.AllDefsListForReading)
+            {
+                Pawn newSource = after.SourceFor(skill);
+                int oldLevel = before.LevelFor(skill);
+                int newLevel = after.LevelFor(skill);
+                if (before.SourceFor(skill) == newSource || newLevel == oldLevel)
+                {
+                    continue;
+                }
+                string text = newLevel > oldLevel
+                    ? $"{queen.LabelShortCap}'s collective now shares {newSource?.LabelShortCap ?? "someone"}'s {skill.label} ({oldLevel} → {newLevel})."
+                    : $"{queen.LabelShortCap}'s collective has lost its best {skill.label} ({oldLevel} → {newLevel}).";
+                Messages.Message(text, queen, newLevel > oldLevel ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NegativeEvent, historical: false);
+            }
         }
 
         /// <summary>Freed Slorg who still carry implants can hear the collective again, very rarely.</summary>
@@ -444,6 +528,20 @@ namespace TheSlorg
             return QueenOf(faction);
         }
 
+        /// <summary>A hive born from a freed queen who lost herself. It has no home and dies with her.</summary>
+        public void RegisterRogueHive(Faction faction)
+        {
+            if (faction != null && !rogueHives.Contains(faction))
+            {
+                rogueHives.Add(faction);
+            }
+        }
+
+        public bool IsRogueHive(Faction faction)
+        {
+            return faction != null && rogueHives.Contains(faction);
+        }
+
         private void CheckQueens()
         {
             foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
@@ -463,6 +561,15 @@ namespace TheSlorg
                         OnQueenFallen(faction, queen, queen.MapHeld ?? fallenOn, captured && !queen.Dead);
                         queens.Remove(faction);
                         queen = null;
+                        if (IsRogueHive(faction))
+                        {
+                            // A rogue hive has no queen core to grow a successor. It dies with her.
+                            faction.defeated = true;
+                            Find.LetterStack.ReceiveLetter("The rogue hive is gone",
+                                $"With its queen fallen, {faction.Name} has nothing left to hold it together. The hive is gone; its severed drones are all that remain.",
+                                LetterDefOf.PositiveEvent);
+                            continue;
+                        }
                     }
                     else
                     {
@@ -645,6 +752,7 @@ namespace TheSlorg
             Scribe_Collections.Look(ref queenSummonReady, "queenSummonReady", LookMode.Reference, LookMode.Value, ref tmpSummonKeys, ref tmpSummonValues);
             Scribe_Collections.Look(ref unicomplexRevealed, "unicomplexRevealed", LookMode.Reference);
             Scribe_Collections.Look(ref adaptations, "adaptations", LookMode.Deep);
+            Scribe_Collections.Look(ref rogueHives, "rogueHives", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 queens ??= new Dictionary<Faction, Pawn>();
@@ -656,6 +764,8 @@ namespace TheSlorg
                 unicomplexRevealed.RemoveAll(f => f == null);
                 queenSummonReady.RemoveAll(kv => kv.Key == null);
                 adaptations ??= new List<SlorgAdaptation>();
+                rogueHives ??= new List<Faction>();
+                rogueHives.RemoveAll(f => f == null);
                 adaptations.RemoveAll(a => a?.faction == null || a.damage == null);
             }
         }

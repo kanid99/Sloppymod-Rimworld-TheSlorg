@@ -38,7 +38,11 @@ namespace TheSlorg
             HediffDef grown = implant;
             BodyPartDef where = part;
             pawn.health.RemoveHediff(parent);
-            if (grown != null)
+            if (grown == SlorgDefOf.Slorg_CollectiveImplant)
+            {
+                QueenCollective.GrowLevel(pawn);
+            }
+            else if (grown != null)
             {
                 SlorgImplants.Install(pawn, grown, where);
                 Messages.Message($"{pawn.LabelShortCap}'s nanoprobes have finished growing {grown.labelNoun ?? grown.label}.", pawn, MessageTypeDefOf.PositiveEvent);
@@ -69,6 +73,11 @@ namespace TheSlorg
         /// <summary>The queen's implant set, minus the control implant (the hive grows that one, not her) and what she already has.</summary>
         public static List<ImplantEntry> Missing(Pawn pawn)
         {
+            return MissingFromSet(pawn).Where(e => e.hediff != SlorgDefOf.Slorg_CollectiveImplant).ToList();
+        }
+
+        private static List<ImplantEntry> MissingFromSet(Pawn pawn)
+        {
             SlorgImplantSetExtension set = SlorgDefOf.Slorg_QueenKind.GetModExtension<SlorgImplantSetExtension>();
             if (set == null)
             {
@@ -83,12 +92,41 @@ namespace TheSlorg
 
         public static void Start(Pawn pawn, ImplantEntry entry)
         {
+            Start(pawn, entry, SlorgDefOf.Slorg_Collective.implantGrowthHours);
+        }
+
+        public static void Start(Pawn pawn, ImplantEntry entry, float hours)
+        {
             Hediff hediff = HediffMaker.MakeHediff(SlorgDefOf.Slorg_ImplantGrowth, pawn);
             HediffComp_ImplantGrowth comp = hediff.TryGetComp<HediffComp_ImplantGrowth>();
             comp.implant = entry.hediff;
             comp.part = entry.part;
-            comp.ticksTotal = comp.ticksLeft = Mathf.RoundToInt(SlorgDefOf.Slorg_Collective.implantGrowthHours * GenDate.TicksPerHour);
+            comp.ticksTotal = comp.ticksLeft = Mathf.RoundToInt(hours * GenDate.TicksPerHour);
             pawn.health.AddHediff(hediff);
+        }
+
+        /// <summary>Growing "the collective" (level 1), or expanding it a level. Null once it's at its highest level.</summary>
+        private static FloatMenuOption CollectiveOption(Pawn queen)
+        {
+            int level = QueenCollective.Level(queen);
+            if (level >= QueenCollective.MaxLevel)
+            {
+                return null;
+            }
+            SlorgCollectiveDef tuning = SlorgDefOf.Slorg_Collective;
+            int next = level + 1;
+            float hours = tuning.collectiveGrowthHoursPerLevel * next;
+            int drones = tuning.collectiveLevelDrones[next];
+            float mtb = next < tuning.collectiveSuccumbMtbDays.Count ? tuning.collectiveSuccumbMtbDays[next] : 0f;
+            string risk = mtb <= 0f
+                ? "no risk"
+                : $"risk of losing herself when full: about {(1f - Mathf.Exp(-1f / mtb)).ToStringPercent("0.#")} a day";
+            string psylink = tuning.collectiveGrantsPsylink && ModsConfig.RoyaltyActive ? ", +1 psylink level" : "";
+            string label = level == 0
+                ? $"The collective, level 1 ({drones} drones, {risk}{psylink}; {hours:0} h)"
+                : $"Expand the collective to level {next} ({drones} drones, {risk}{psylink}; {hours:0} h)";
+            ImplantEntry entry = new ImplantEntry { hediff = SlorgDefOf.Slorg_CollectiveImplant, part = SlorgDefOf.Brain };
+            return new FloatMenuOption(label, () => Start(queen, entry, hours));
         }
 
         public static Command_Action Command(Pawn queen)
@@ -106,6 +144,11 @@ namespace TheSlorg
                     List<FloatMenuOption> options = Missing(queen)
                         .Select(e => new FloatMenuOption(e.hediff.LabelCap, () => Start(queen, e)))
                         .ToList();
+                    FloatMenuOption collective = CollectiveOption(queen);
+                    if (collective != null)
+                    {
+                        options.Add(collective);
+                    }
                     Find.WindowStack.Add(new FloatMenu(options));
                 }
             };
@@ -113,7 +156,7 @@ namespace TheSlorg
             {
                 command.Disable($"She is already growing {growing.implant?.label} ({growing.Progress.ToStringPercent()}).");
             }
-            else if (missing.Count == 0)
+            else if (missing.Count == 0 && CollectiveOption(queen) == null)
             {
                 command.Disable("She already has every implant a queen can grow.");
             }

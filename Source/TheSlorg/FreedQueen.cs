@@ -55,10 +55,15 @@ namespace TheSlorg
                 Reject($"{target.LabelShortCap} must be downed, or one of your colonists, prisoners or slaves.");
                 return false;
             }
-            int max = SlorgDefOf.Slorg_Collective.freedQueenMaxDrones;
+            int max = QueenCollective.MaxDrones(queen);
+            if (max == 0)
+            {
+                Reject($"{queen.LabelShortCap}'s mind is hers alone: she can't hold drones without the collective implant. Grow it with Grow implant.");
+                return false;
+            }
             if (DronesOf(queen).Count >= max)
             {
-                Reject($"{queen.LabelShortCap} can't hold more than {max} drones. Set one free first.");
+                Reject($"{queen.LabelShortCap}'s collective can't hold more than {max} drones. Expand it with Grow implant, or set one free.");
                 return false;
             }
             return true;
@@ -246,7 +251,7 @@ namespace TheSlorg
                 defaultDesc = $"Release one of {queen.LabelShortCap}'s drones. Her nanoprobes withdraw and the person is restored as they were: "
                     + "their own genes, looks and name, and their old place: colonist, prisoner, slave, or the faction they came from. "
                     + "Clothes and gear they dropped stay where they fell.\n\n"
-                    + $"Her drones: {drones.Count} / {SlorgDefOf.Slorg_Collective.freedQueenMaxDrones}",
+                    + $"Her drones: {drones.Count} / {QueenCollective.MaxDrones(queen)}",
                 icon = ContentFinder<Texture2D>.Get("UI/Icons/Genes/Slorg_Severed"),
                 action = () =>
                 {

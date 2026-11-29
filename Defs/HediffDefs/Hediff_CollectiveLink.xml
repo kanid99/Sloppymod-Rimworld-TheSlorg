@@ -99,4 +99,87 @@
 		</stages>
 	</HediffDef>
 
+	<!-- A freed queen's own collective: her and her drones. Severity = minds on this map (the queen counts extra). -->
+	<HediffDef>
+		<defName>Slorg_QueenLinkHediff</defName>
+		<label>queen's collective</label>
+		<description>Linked into a freed queen's collective. Its members share the best skills any of them has, and the more minds share the link, the sharper each of them becomes.</description>
+		<hediffClass>TheSlorg.Hediff_QueenLink</hediffClass>
+		<defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>1</minSeverity>
+		<maxSeverity>100</maxSeverity>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>small</label>
+				<statOffsets>
+					<WorkSpeedGlobal>0.05</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>5</minSeverity>
+				<label>growing</label>
+				<statOffsets>
+					<WorkSpeedGlobal>0.10</WorkSpeedGlobal>
+				</statOffsets>
+				<statFactors>
+					<GlobalLearningFactor>1.10</GlobalLearningFactor>
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.05</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<minSeverity>9</minSeverity>
+				<label>strong</label>
+				<statOffsets>
+					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+				</statOffsets>
+				<statFactors>
+					<GlobalLearningFactor>1.20</GlobalLearningFactor>
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.10</offset>
+					</li>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>0.05</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<minSeverity>15</minSeverity>
+				<label>great</label>
+				<statOffsets>
+					<WorkSpeedGlobal>0.25</WorkSpeedGlobal>
+				</statOffsets>
+				<statFactors>
+					<GlobalLearningFactor>1.30</GlobalLearningFactor>
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.15</offset>
+					</li>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>0.10</offset>
+					</li>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>0.10</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
 </Defs>

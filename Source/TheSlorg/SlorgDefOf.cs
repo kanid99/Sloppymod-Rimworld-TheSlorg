@@ -27,6 +27,8 @@ namespace TheSlorg
         public static HediffDef Slorg_ControlImplant;
         public static HediffDef Slorg_ImplantGrowth;
         public static HediffDef Slorg_Prosthetic;
+        public static HediffDef Slorg_CollectiveImplant;
+        public static HediffDef Slorg_QueenLinkHediff;
 
         public static JobDef Slorg_SecretInject;
         public static JobDef Slorg_SuppressQueen;
@@ -54,6 +56,8 @@ namespace TheSlorg
         public static HediffDef Slorg_Designation;
 
         public static SlorgCollectiveDef Slorg_Collective;
+
+        public static BodyPartDef Brain;
 
         static SlorgDefOf()
         {

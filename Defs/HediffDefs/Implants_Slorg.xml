@@ -32,6 +32,22 @@
 		</addedPartProps>
 	</HediffDef>
 
+	<!-- "The collective": a queen-only brain implant that holds a freed queen's own drones. Level 0 (none) = no
+	     drones; each level holds more, at a growing risk of her losing herself. Grown with her Grow implant button.
+	     Drone counts and risk are in Slorg_Collective.xml. -->
+	<HediffDef>
+		<defName>Slorg_CollectiveImplant</defName>
+		<label>the collective</label>
+		<labelNoun>the collective</labelNoun>
+		<description>A lattice of transceivers grown through a freed queen's brain. Through it she holds a collective of her own: drones that share one mind with her, pooling what they know.\n\nThe more minds it holds, the louder they are. Past a few drones, there is a chance she drowns in them, loses herself and becomes the queen of a new hive.</description>
+		<hediffClass>TheSlorg.Hediff_CollectiveImplant</hediffClass>
+		<defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
+		<everCurableByItem>false</everCurableByItem>
+		<keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+	</HediffDef>
+
 	<!-- Vision -->
 	<HediffDef ParentName="Slorg_ImplantBase">
 		<defName>Slorg_OcularImplant</defName>

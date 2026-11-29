@@ -62,8 +62,24 @@ namespace TheSlorg
         /// <summary>Hours a queen's nanoprobes take to grow one implant.</summary>
         public float implantGrowthHours = 6f;
 
-        /// <summary>How many drones a freed queen in the colony can make and hold at once.</summary>
-        public int freedQueenMaxDrones = 6;
+        /// <summary>"The collective" implant: drones a freed queen can hold at each level (index = level; level 0 = no implant).</summary>
+        public List<int> collectiveLevelDrones = new List<int> { 0, 3, 6, 10, 15, 20 };
+
+        /// <summary>She can hold this many drones with no risk of losing herself, whatever her level.</summary>
+        public int collectiveSafeDrones = 3;
+
+        /// <summary>Mean days until she succumbs, per level, with a full collective (0 = no risk). Fewer drones past the
+        /// safe number scale the risk down.</summary>
+        public List<float> collectiveSuccumbMtbDays = new List<float> { 0f, 0f, 40f, 20f, 10f, 5f };
+
+        /// <summary>Hours to grow the implant, per level being grown (level 1 = this, level 3 = three times this).</summary>
+        public float collectiveGrowthHoursPerLevel = 12f;
+
+        /// <summary>Each collective level also grants a psylink level (Royalty). Vanilla Psycasts Expanded spends these on its paths.</summary>
+        public bool collectiveGrantsPsylink = true;
+
+        /// <summary>The queen counts as this many extra minds for the link boosts of drones on her map.</summary>
+        public int queenLinkQueenPresenceBonus = 2;
 
         /// <summary>Captive queen suppression (0-1): starting level, how much a warden session adds (plus per Social level),
         /// when wardens start working on it, the minimum to summon, and the level below which her drones seed sleepers.</summary>
