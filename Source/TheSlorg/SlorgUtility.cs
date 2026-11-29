@@ -207,7 +207,7 @@ namespace TheSlorg
             }
             // A queen's nanoprobes are as strong as the hive's: chronic conditions and lost parts are fixed at once.
             bool hadChronic = pawn.health.hediffSet.hediffs.Any(IsNanoprobeCurable);
-            bool hadLost = pawn.health.hediffSet.GetMissingPartsCommonAncestors().Any();
+            bool hadLost = FirstLostPart(pawn) != null;
             if (hadChronic || hadLost)
             {
                 NanoprobeHeal(pawn);
@@ -372,10 +372,20 @@ namespace TheSlorg
             return hediff.def.chronic || SlorgDefOf.Slorg_Collective.nanoprobeCures.Contains(hediff.def);
         }
 
+        /// <summary>
+        /// The first genuinely lost part: not one that only counts as missing because a bionic or prosthetic above it
+        /// replaced it.
+        /// </summary>
+        public static Hediff_MissingPart FirstLostPart(Pawn pawn)
+        {
+            HediffSet set = pawn.health.hediffSet;
+            return set.GetMissingPartsCommonAncestors().FirstOrDefault(m => m.Part != null && !set.AncestorHasDirectlyAddedParts(m.Part));
+        }
+
         /// <summary>Replaces one lost body part (the whole lost limb, not each finger) with a Slorg prosthetic.</summary>
         public static bool ReplaceLostPart(Pawn pawn)
         {
-            Hediff_MissingPart missing = pawn.health.hediffSet.GetMissingPartsCommonAncestors().FirstOrDefault();
+            Hediff_MissingPart missing = FirstLostPart(pawn);
             if (missing?.Part == null)
             {
                 return false;
@@ -396,7 +406,7 @@ namespace TheSlorg
             {
                 return;
             }
-            Hediff_MissingPart lost = pawn.health.hediffSet.GetMissingPartsCommonAncestors().FirstOrDefault();
+            Hediff_MissingPart lost = FirstLostPart(pawn);
             if (lost?.Part != null && Rand.MTBEventOccurs(SlorgDefOf.Slorg_Collective.nanoprobeLimbMtbDays, GenDate.TicksPerDay, intervalTicks))
             {
                 string partLabel = lost.Part.Label;

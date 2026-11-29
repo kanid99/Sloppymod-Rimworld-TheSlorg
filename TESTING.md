@@ -287,12 +287,15 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 **How it works**
 - **Queens are always female.** Gaining *hive sovereign* or *liberated sovereign* (xenogerm, xenotype change, anything) turns a male pawn female: female body (fat, thin and hulk stay), a female head, no beard, and a message. Male queens already in a save are fixed within a few seconds of loading.
 - **Grow implant** (button on a freed queen who is your colonist): pick one of the queen implants she doesn't have (dermal plating, ocular implant, shield emitter, beam emitter, neural lash, assimilation tubules, tactical cortex, plasma emitter, **transwarp coil**).
+- **Slorg bionics** (same menu, one option per body part, ~6 hours each, `implantGrowthHours`): arm (shoulder) and leg 140%; eye and ear 135%; heart, lung, kidney, liver and spine 130%. The part is replaced like a vanilla bionic; Slorg implants already on that part or below it (beam emitter on that arm, ocular implant on that eye) are kept. Defined in `Defs/HediffDefs/Bionics_Slorg.xml`.
 - **Transwarp coil** (queen only, torso): gives **Transwarp jump**: target any open, explored cell within **40 cells**; she vanishes and reappears there with a flash. No line of sight needed (walls are fine). 3-hour cooldown. Can't target fog, impassable cells or a cell with someone on it. Removable with *cut out transwarp coil*. Her health tab shows *growing implant (name, %)*. After **6 hours** (`implantGrowthHours`) it's installed and you get a message. One at a time. The control implant can't be grown.
 
 **Test:**
 - [ ] Implant a Slorg queen xenogerm into a male colonist: he becomes female, then (as a colonist) a freed queen.
 - [ ] Her gizmos show **Grow implant**. Pick the beam emitter: *growing implant* appears and fills up; after 6 hours she has the **disruptor beam** ability.
 - [ ] The button is disabled while growing, and once she has everything.
+- [ ] The menu also lists **Slorg bionics** per body part (e.g. *Slorg bionic arm (left shoulder)*). Grow one: after ~6 hours that part is replaced and the health tab shows the bionic. Her beam emitter / neural lash on that arm is still there.
+- [ ] A queen with a bionic or prosthetic arm doesn't get prosthetics "replacing" the hand or fingers under it, and no repeated "repaired her body" messages.
 - [ ] Grow the **transwarp coil**: her abilities show **Transwarp jump**. Jump across a wall into a room: she's there instantly. Fogged cells are refused.
 
 ## 5g. The queen's tiara (helmet)

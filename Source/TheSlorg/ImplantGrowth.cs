@@ -19,12 +19,16 @@ namespace TheSlorg
     {
         public HediffDef implant;
         public BodyPartDef part;
+        /// <summary>The exact part, for bionics (which replace one specific arm, eye, ...).</summary>
+        public BodyPartRecord partRecord;
         public int ticksLeft;
         public int ticksTotal;
 
         public float Progress => ticksTotal <= 0 ? 1f : 1f - (float)ticksLeft / ticksTotal;
 
-        public override string CompLabelInBracketsExtra => implant == null ? null : $"{implant.label}, {Progress.ToStringPercent()}";
+        public override string CompLabelInBracketsExtra => implant == null
+            ? null
+            : $"{implant.label}{(partRecord != null ? " (" + partRecord.Label + ")" : "")}, {Progress.ToStringPercent()}";
 
         public override void CompPostTickInterval(ref float severityAdjustment, int delta)
         {
@@ -37,8 +41,14 @@ namespace TheSlorg
             Pawn pawn = Pawn;
             HediffDef grown = implant;
             BodyPartDef where = part;
+            BodyPartRecord record = partRecord;
             pawn.health.RemoveHediff(parent);
-            if (grown == SlorgDefOf.Slorg_CollectiveImplant)
+            if (grown != null && record != null && grown.GetModExtension<SlorgBionicExtension>() != null)
+            {
+                SlorgBionics.Replace(pawn, grown, record);
+                Messages.Message($"{pawn.LabelShortCap}'s nanoprobes have replaced her {record.Label} with {grown.labelNoun ?? grown.label}.", pawn, MessageTypeDefOf.PositiveEvent);
+            }
+            else if (grown == SlorgDefOf.Slorg_CollectiveImplant)
             {
                 QueenCollective.GrowLevel(pawn);
             }
@@ -54,6 +64,7 @@ namespace TheSlorg
             base.CompExposeData();
             Scribe_Defs.Look(ref implant, "implant");
             Scribe_Defs.Look(ref part, "part");
+            Scribe_BodyParts.Look(ref partRecord, "partRecord");
             Scribe_Values.Look(ref ticksLeft, "ticksLeft");
             Scribe_Values.Look(ref ticksTotal, "ticksTotal");
         }
@@ -98,12 +109,13 @@ namespace TheSlorg
             Start(pawn, entry, SlorgDefOf.Slorg_Collective.implantGrowthHours);
         }
 
-        public static void Start(Pawn pawn, ImplantEntry entry, float hours)
+        public static void Start(Pawn pawn, ImplantEntry entry, float hours, BodyPartRecord record = null)
         {
             Hediff hediff = HediffMaker.MakeHediff(SlorgDefOf.Slorg_ImplantGrowth, pawn);
             HediffComp_ImplantGrowth comp = hediff.TryGetComp<HediffComp_ImplantGrowth>();
             comp.implant = entry.hediff;
             comp.part = entry.part;
+            comp.partRecord = record;
             comp.ticksTotal = comp.ticksLeft = Mathf.RoundToInt(hours * GenDate.TicksPerHour);
             pawn.health.AddHediff(hediff);
         }
@@ -139,7 +151,7 @@ namespace TheSlorg
             Command_Action command = new Command_Action
             {
                 defaultLabel = "Grow implant",
-                defaultDesc = $"Have {queen.LabelShortCap}'s nanoprobes grow one of the Slorg implants she lacks: weapons, armor, shield or senses. "
+                defaultDesc = $"Have {queen.LabelShortCap}'s nanoprobes grow one of the Slorg implants she lacks (weapons, armor, shield, senses), or replace one of her body parts with a Slorg bionic. "
                     + $"It takes about {SlorgDefOf.Slorg_Collective.implantGrowthHours:0} hours, one implant at a time, and she can carry on as normal meanwhile.",
                 icon = ContentFinder<Texture2D>.Get("UI/Icons/Genes/Slorg_Nanoprobes"),
                 action = () =>
@@ -147,6 +159,12 @@ namespace TheSlorg
                     List<FloatMenuOption> options = Missing(queen)
                         .Select(e => new FloatMenuOption(e.hediff.LabelCap, () => Start(queen, e)))
                         .ToList();
+                    foreach ((HediffDef def, BodyPartRecord part) in SlorgBionics.Options(queen))
+                    {
+                        ImplantEntry entry = new ImplantEntry { hediff = def };
+                        options.Add(new FloatMenuOption($"{def.LabelCap} ({part.Label})",
+                            () => Start(queen, entry, SlorgDefOf.Slorg_Collective.implantGrowthHours, part)));
+                    }
                     FloatMenuOption collective = CollectiveOption(queen);
                     if (collective != null)
                     {
@@ -159,7 +177,7 @@ namespace TheSlorg
             {
                 command.Disable($"She is already growing {growing.implant?.label} ({growing.Progress.ToStringPercent()}).");
             }
-            else if (missing.Count == 0 && CollectiveOption(queen) == null)
+            else if (missing.Count == 0 && CollectiveOption(queen) == null && !SlorgBionics.Options(queen).Any())
             {
                 command.Disable("She already has every implant a queen can grow.");
             }

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Slorg bionics: better-than-natural replacement parts. A freed queen's nanoprobes can grow them in place of
+	     her own parts (Grow implant). TheSlorg.SlorgBionicExtension lists the parts each can replace; add an entry
+	     here and it shows up in her menu. Not cut-out implants: once grown, it's her body part. -->
+	<HediffDef Name="Slorg_BionicBase" Abstract="True">
+		<hediffClass>Hediff_AddedPart</hediffClass>
+		<defaultLabelColor>(0.55, 0.9, 0.6)</defaultLabelColor>
+		<isBad>false</isBad>
+		<countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
+		<everCurableByItem>false</everCurableByItem>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_BionicBase">
+		<defName>Slorg_BionicArm</defName>
+		<label>Slorg bionic arm</label>
+		<labelNoun>a Slorg bionic arm</labelNoun>
+		<description>A nanoprobe-grown arm of dark alloy and cabling, stronger and more precise than any natural arm.</description>
+		<addedPartProps>
+			<solid>true</solid>
+			<partEfficiency>1.4</partEfficiency>
+			<betterThanNatural>true</betterThanNatural>
+		</addedPartProps>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgBionicExtension">
+				<parts>
+					<li>Shoulder</li>
+				</parts>
+			</li>
+		</modExtensions>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_BionicBase">
+		<defName>Slorg_BionicLeg</defName>
+		<label>Slorg bionic leg</label>
+		<labelNoun>a Slorg bionic leg</labelNoun>
+		<description>A nanoprobe-grown leg of dark alloy and cabling, faster and tireless.</description>
+		<addedPartProps>
+			<solid>true</solid>
+			<partEfficiency>1.4</partEfficiency>
+			<betterThanNatural>true</betterThanNatural>
+		</addedPartProps>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgBionicExtension">
+				<parts>
+					<li>Leg</li>
+				</parts>
+			</li>
+		</modExtensions>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_BionicBase">
+		<defName>Slorg_BionicEye</defName>
+		<label>Slorg bionic eye</label>
+		<labelNoun>a Slorg bionic eye</labelNoun>
+		<description>A nanoprobe-grown eye that sees further and sharper than a natural one, across more of the spectrum.</description>
+		<addedPartProps>
+			<solid>true</solid>
+			<partEfficiency>1.35</partEfficiency>
+			<betterThanNatural>true</betterThanNatural>
+		</addedPartProps>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgBionicExtension">
+				<parts>
+					<li>Eye</li>
+				</parts>
+			</li>
+		</modExtensions>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_BionicBase">
+		<defName>Slorg_BionicEar</defName>
+		<label>Slorg bionic ear</label>
+		<labelNoun>a Slorg bionic ear</labelNoun>
+		<description>A nanoprobe-grown ear that hears far beyond a natural one.</description>
+		<addedPartProps>
+			<solid>true</solid>
+			<partEfficiency>1.35</partEfficiency>
+			<betterThanNatural>true</betterThanNatural>
+		</addedPartProps>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgBionicExtension">
+				<parts>
+					<li>Ear</li>
+				</parts>
+			</li>
+		</modExtensions>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_BionicBase">
+		<defName>Slorg_BionicHeart</defName>
+		<label>Slorg bionic heart</label>
+		<labelNoun>a Slorg bionic heart</labelNoun>
+		<description>A nanoprobe-grown heart that never tires and pumps blood more efficiently than a natural one.</description>
+		<addedPartProps>
+			<solid>true</solid>
+			<partEfficiency>1.3</partEfficiency>
+			<betterThanNatural>true</betterThanNatural>
+		</addedPartProps>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgBionicExtension">
+				<parts>
+					<li>Heart</li>
+				</parts>
+			</li>
+		</modExtensions>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_BionicBase">
+		<defName>Slorg_BionicLung</defName>
+		<label>Slorg bionic lung</label>
+		<labelNoun>a Slorg bionic lung</labelNoun>
+		<description>A nanoprobe-grown lung that draws more from every breath.</description>
+		<addedPartProps>
+			<solid>true</solid>
+			<partEfficiency>1.3</partEfficiency>
+			<betterThanNatural>true</betterThanNatural>
+		</addedPartProps>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgBionicExtension">
+				<parts>
+					<li>Lung</li>
+				</parts>
+			</li>
+		</modExtensions>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_BionicBase">
+		<defName>Slorg_BionicKidney</defName>
+		<label>Slorg bionic kidney</label>
+		<labelNoun>a Slorg bionic kidney</labelNoun>
+		<description>A nanoprobe-grown kidney that filters blood better than a natural one.</description>
+		<addedPartProps>
+			<solid>true</solid>
+			<partEfficiency>1.3</partEfficiency>
+			<betterThanNatural>true</betterThanNatural>
+		</addedPartProps>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgBionicExtension">
+				<parts>
+					<li>Kidney</li>
+				</parts>
+			</li>
+		</modExtensions>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_BionicBase">
+		<defName>Slorg_BionicLiver</defName>
+		<label>Slorg bionic liver</label>
+		<labelNoun>a Slorg bionic liver</labelNoun>
+		<description>A nanoprobe-grown liver that clears toxins faster than a natural one.</description>
+		<addedPartProps>
+			<solid>true</solid>
+			<partEfficiency>1.3</partEfficiency>
+			<betterThanNatural>true</betterThanNatural>
+		</addedPartProps>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgBionicExtension">
+				<parts>
+					<li>Liver</li>
+				</parts>
+			</li>
+		</modExtensions>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_BionicBase">
+		<defName>Slorg_BionicSpine</defName>
+		<label>Slorg bionic spine</label>
+		<labelNoun>a Slorg bionic spine</labelNoun>
+		<description>A nanoprobe-grown spine of articulated alloy. It never aches and carries the body more surely than bone.</description>
+		<addedPartProps>
+			<solid>true</solid>
+			<partEfficiency>1.3</partEfficiency>
+			<betterThanNatural>true</betterThanNatural>
+		</addedPartProps>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgBionicExtension">
+				<parts>
+					<li>Spine</li>
+				</parts>
+			</li>
+		</modExtensions>
+	</HediffDef>
+
+</Defs>
