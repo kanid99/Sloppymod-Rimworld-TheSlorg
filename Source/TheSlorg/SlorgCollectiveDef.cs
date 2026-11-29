@@ -123,6 +123,15 @@ namespace TheSlorg
         /// <summary>Conditions nanoprobes cure in linked drones, on top of anything marked chronic.</summary>
         public List<HediffDef> nanoprobeCures = new List<HediffDef>();
 
+        /// <summary>
+        /// Diseases every Slorg is immune to and cured of, on top of the ones found automatically (anything the
+        /// body builds immunity to, anything a disease event gives). See SlorgDiseases.
+        /// </summary>
+        public List<HediffDef> diseaseCures = new List<HediffDef>();
+
+        /// <summary>Also a disease to a Slorg: any condition whose label contains one of these (lower case).</summary>
+        public List<string> diseaseLabelMatches = new List<string>();
+
         /// <summary>Traits a drone can share with the whole collective. A trait only spreads while a drone that naturally has it is linked.</summary>
         public List<ShareableTrait> shareableTraits = new List<ShareableTrait>();
 

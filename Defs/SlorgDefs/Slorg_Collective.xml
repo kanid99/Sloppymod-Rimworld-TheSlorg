@@ -114,6 +114,13 @@
 			<li>Asthma</li>
 			<li>Carcinoma</li>
 		</nanoprobeCures>
+		<!-- Every Slorg is immune to disease and is cured of any they carry. Found automatically: anything the body
+		     builds immunity to (flu, plague, malaria, infections...) and anything a disease event gives (gut worms,
+		     mechanites...). These catch the rest, from any mod, by name: -->
+		<diseaseLabelMatches>
+			<li>aphasia</li>
+			<li>abasia</li>
+		</diseaseLabelMatches>
 		<shareableTraits>
 			<li><def>Industriousness</def><degree>1</degree></li>  <!-- industrious -->
 			<li><def>Industriousness</def><degree>2</degree></li>  <!-- hard worker -->
