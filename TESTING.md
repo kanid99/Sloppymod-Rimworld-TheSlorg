@@ -195,6 +195,7 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
   - Her implants work as a **mechlink**, so she's a mechanitor, with **+6 mech bandwidth**, **+2 control groups**, and **×1.5 mech repair speed**.
   - She keeps being ageless, robust, extremely psychic, super-fast healing, disease-free and sleepless, plus her crown and violet skin.
   - Her resistance drops, so she's recruitable.
+  - Once she's your colonist, she can make and free drones of her own (section 5e).
 - Your drones can't use Assimilate. Only the collective itself assimilates.
 
 **Test:**
@@ -244,6 +245,29 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 - [ ] **Release from stasis**: she's dropped next to the platform as a normal prisoner.
 
 ---
+
+## 5e. The freed queen's drones
+
+**How it works**
+- A **freed queen who is your colonist** gets the **Inject nanoprobes** ability (touch, 3 s, 1 hour cooldown). Freed queens in older saves get it within a few seconds of loading.
+  - **Targets:** downed people, or your own colonists, prisoners and slaves. It won't work on Slorg, on bound drones, or on anyone with a nanoprobe infection (cure them first).
+  - The target becomes a **full drone at once**: drone genes and implants, hairless, a designation, chronic conditions healed. They drop all clothes and gear. They join the colony **bound to her** (no mental breaks), and the collective never burns them out.
+  - Converting a downed pawn from a non-hostile faction costs **40 goodwill** with that faction.
+  - She can hold **6** drones (`freedQueenMaxDrones`).
+- **Set a drone free** (button on the queen) lists her drones. Picking one:
+  - removes their Slorg implants **without wounds**, and restores their **original xenotype, genes, hair, beard and name**;
+  - returns them to **where they were**: a colonist stays a colonist; a prisoner or slave goes back to being your prisoner or slave; anyone else rejoins their old faction and heads for the map edge (an enemy is an enemy again).
+  - Clothes and gear they dropped when converted stay where they fell.
+- **If she dies** (or stops being your colonist), her drones are cut loose as **disconnected drones** that stay with the colony. They don't turn hostile.
+
+**Test:**
+- [ ] Get a freed queen into your colony (capture a queen, **Sever link**, recruit). Her abilities show **Inject nanoprobes**, and her gizmos show **Set a drone free** (disabled: no drones).
+- [ ] Inject a colonist: they become *X of Y*, drone-pale, bald, naked, with implants and *bound to queen (her name)*. They keep working for you.
+- [ ] Inject a prisoner, and a downed raider. Both join the colony as drones.
+- [ ] Try a healthy enemy or a Slorg: refused with a message.
+- [ ] **Set a drone free** on each: the colonist is back to normal (name, xenotype, hair, no implants, no wounds) and still a colonist; the prisoner is a prisoner again; the raider rejoins their faction and runs for the edge.
+- [ ] Inject 6, then try a 7th: refused.
+- [ ] Kill the queen with drones around: they become disconnected drones and stay friendly.
 
 ## 6. Sever link surgery (freeing drones)
 

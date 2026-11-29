@@ -27,4 +27,31 @@
 		</comps>
 	</AbilityDef>
 
+	<!-- A freed queen's injection: an instant drone bound to her, which she can later set free. -->
+	<AbilityDef ParentName="AbilityTouchBase">
+		<defName>Slorg_QueenInject</defName>
+		<label>inject nanoprobes</label>
+		<description>Inject a person with the queen's own nanoprobes. They become a full Slorg drone at once, bound to her and serving the colony. They drop their clothes and gear, and the nanoprobes heal their chronic conditions.\n\nWorks on downed people and on your own colonists, prisoners and slaves. She can hold a limited number of drones, and can set any of them free to restore them as they were.</description>
+		<iconPath>UI/Abilities/Slorg_Assimilate</iconPath>
+		<cooldownTicksRange>2500</cooldownTicksRange>
+		<hostile>false</hostile>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<stunTargetWhileCasting>true</stunTargetWhileCasting>
+		<verbProperties>
+			<verbClass>Verb_CastAbilityTouch</verbClass>
+			<drawAimPie>false</drawAimPie>
+			<range>-1</range>
+			<warmupTime>3</warmupTime>
+			<targetParams>
+				<canTargetAnimals>false</canTargetAnimals>
+				<canTargetSelf>false</canTargetSelf>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetMechs>false</canTargetMechs>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="TheSlorg.CompProperties_AbilityQueenInject" />
+		</comps>
+	</AbilityDef>
+
 </Defs>

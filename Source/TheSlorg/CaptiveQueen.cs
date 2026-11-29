@@ -16,10 +16,30 @@ namespace TheSlorg
         }
     }
 
-    /// <summary>A drone summoned by a captive queen. It works for the colony only while she stays captive.</summary>
+    /// <summary>
+    /// A drone bound to a queen who serves the colony: summoned by a captive queen, or injected by a freed one.
+    /// A freed queen's drones also remember who they were, so she can set them free again.
+    /// </summary>
     public class HediffComp_QueenBound : HediffComp
     {
         public Pawn queen;
+
+        /// <summary>Bound by a freed queen's injection rather than a captive queen's summons.</summary>
+        public bool freedQueenBond;
+
+        // Who the drone was before the injection. Only set for freed-queen drones.
+        public bool hasPriorState;
+        public Faction priorFaction;
+        public bool wasColonist;
+        public bool wasPrisoner;
+        public bool wasSlave;
+        public XenotypeDef priorXenotype;
+        public string priorXenotypeName;
+        public XenotypeIconDef priorIconDef;
+        public List<GeneDef> priorXenogenes = new List<GeneDef>();
+        public List<GeneDef> priorEndogenes = new List<GeneDef>();
+        public HairDef priorHair;
+        public BeardDef priorBeard;
 
         public override string CompLabelInBracketsExtra => queen != null ? queen.LabelShortCap : null;
 
@@ -27,6 +47,26 @@ namespace TheSlorg
         {
             base.CompExposeData();
             Scribe_References.Look(ref queen, "queen");
+            Scribe_Values.Look(ref freedQueenBond, "freedQueenBond");
+            Scribe_Values.Look(ref hasPriorState, "hasPriorState");
+            Scribe_References.Look(ref priorFaction, "priorFaction");
+            Scribe_Values.Look(ref wasColonist, "wasColonist");
+            Scribe_Values.Look(ref wasPrisoner, "wasPrisoner");
+            Scribe_Values.Look(ref wasSlave, "wasSlave");
+            Scribe_Defs.Look(ref priorXenotype, "priorXenotype");
+            Scribe_Values.Look(ref priorXenotypeName, "priorXenotypeName");
+            Scribe_Defs.Look(ref priorIconDef, "priorIconDef");
+            Scribe_Collections.Look(ref priorXenogenes, "priorXenogenes", LookMode.Def);
+            Scribe_Collections.Look(ref priorEndogenes, "priorEndogenes", LookMode.Def);
+            Scribe_Defs.Look(ref priorHair, "priorHair");
+            Scribe_Defs.Look(ref priorBeard, "priorBeard");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                priorXenogenes ??= new List<GeneDef>();
+                priorEndogenes ??= new List<GeneDef>();
+                priorXenogenes.RemoveAll(g => g == null);
+                priorEndogenes.RemoveAll(g => g == null);
+            }
         }
     }
 
@@ -185,8 +225,20 @@ namespace TheSlorg
             foreach (KeyValuePair<Pawn, List<Pawn>> entry in byQueen)
             {
                 Pawn queen = entry.Key;
-                if (IsCaptiveQueen(queen) && ControlImplant.Has(queen))
+                if ((IsCaptiveQueen(queen) && ControlImplant.Has(queen)) || FreedQueen.IsPlayerQueen(queen))
                 {
+                    continue;
+                }
+
+                // A freed queen's drones answer only to her. When she's gone, they're simply free.
+                if (entry.Value.Any(d => d.health.hediffSet.GetFirstHediffOfDef(SlorgDefOf.Slorg_QueenBound)?.TryGetComp<HediffComp_QueenBound>()?.freedQueenBond == true))
+                {
+                    foreach (Pawn drone in entry.Value)
+                    {
+                        Release(drone);
+                    }
+                    Messages.Message($"With {queen.LabelShortCap} gone, the drones she made are cut loose. They're disconnected drones now.",
+                        new LookTargets(entry.Value), MessageTypeDefOf.NeutralEvent);
                     continue;
                 }
                 bool escaped = !queen.Dead && !queen.Destroyed && SlorgUtility.IsQueen(queen)

@@ -155,6 +155,14 @@ namespace TheSlorg
                 {
                     QueenSuppression.Maintain(prisoner);
                 }
+                // Freed queens from before the injection existed still get it.
+                foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (FreedQueen.IsPlayerQueen(colonist) && colonist.abilities != null && colonist.abilities.GetAbility(SlorgDefOf.Slorg_QueenInject) == null)
+                    {
+                        colonist.abilities.GainAbility(SlorgDefOf.Slorg_QueenInject);
+                    }
+                }
             }
             CheckQueens();
             CaptiveQueen.CheckBonds();

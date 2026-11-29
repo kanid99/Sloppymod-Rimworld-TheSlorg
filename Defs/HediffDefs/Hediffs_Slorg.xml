@@ -137,7 +137,7 @@
 	<HediffDef>
 		<defName>Slorg_QueenBound</defName>
 		<label>bound to queen</label>
-		<description>This drone answered a captive queen's call. It serves the colony through her, and it has no will of its own to break. If she ever gets free, it will answer her again.</description>
+		<description>This drone is bound to a queen who serves the colony: called by a captive queen, or made by a freed one. It has no will of its own to break.\n\nA captive queen's drones answer her again if she ever gets free. A freed queen can set her drones free, restoring them as they were.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
 		<isBad>false</isBad>

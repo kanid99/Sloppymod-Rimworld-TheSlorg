@@ -64,7 +64,7 @@
 				<parentTagDef>Head</parentTagDef>
 				<texPath>Things/Pawn/Humanlike/HeadAttachments/Slorg/Slorg_QueenCrest</texPath>
 				<rotDrawMode>Fresh, Rotting</rotDrawMode>
-				<drawSize>1.35</drawSize>
+				<drawSize>1</drawSize>
 				<drawData>
 					<defaultData>
 						<layer>75</layer>
@@ -176,7 +176,7 @@
 				<parentTagDef>Head</parentTagDef>
 				<texPath>Things/Pawn/Humanlike/HeadAttachments/Slorg/Slorg_QueenCrest</texPath>
 				<rotDrawMode>Fresh, Rotting</rotDrawMode>
-				<drawSize>1.35</drawSize>
+				<drawSize>1</drawSize>
 				<drawData>
 					<defaultData>
 						<layer>75</layer>
@@ -184,8 +184,12 @@
 				</drawData>
 			</li>
 		</renderNodeProperties>
+		<abilities>
+			<li>Slorg_QueenInject</li>
+		</abilities>
 		<customEffectDescriptions>
 			<li>Her implants work as a mechlink: she is a mechanitor.</li>
+			<li>Can inject nanoprobes to make a drone bound to her, and set her drones free again.</li>
 			<li>Keeps Slorg implants with no risk of the collective's call.</li>
 		</customEffectDescriptions>
 	</GeneDef>

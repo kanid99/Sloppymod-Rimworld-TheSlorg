@@ -56,6 +56,9 @@ namespace TheSlorg
         public float captiveQueenSummonCooldownDays = 3f;
         public int captiveQueenMaxDrones = 6;
 
+        /// <summary>How many drones a freed queen in the colony can make and hold at once.</summary>
+        public int freedQueenMaxDrones = 6;
+
         /// <summary>Captive queen suppression (0-1): starting level, how much a warden session adds (plus per Social level),
         /// when wardens start working on it, the minimum to summon, and the level below which her drones seed sleepers.</summary>
         public float queenSuppressionStart = 0.5f;

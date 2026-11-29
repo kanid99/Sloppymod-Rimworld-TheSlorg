@@ -33,6 +33,7 @@ namespace TheSlorg
         public static ThingDef Slorg_QueenCore;
         public static ThingDef Slorg_ControlImplantItem;
         public static AbilityDef Slorg_Assimilate;
+        public static AbilityDef Slorg_QueenInject;
 
         public static PawnKindDef Slorg_DroneKind;
         public static AbilityDef Slorg_CuttingBeam;
