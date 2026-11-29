@@ -195,6 +195,38 @@ namespace TheSlorg
             }
         }
 
+        /// <summary>
+        /// A queen's nanoprobes close her wounds within an hour or two: every open (non-permanent) injury heals by
+        /// queenWoundHealPerHour. Called each collective refresh, which runs every <paramref name="intervalTicks"/>.
+        /// </summary>
+        public static void QueenFastHeal(Pawn pawn, int intervalTicks)
+        {
+            if (pawn?.health?.hediffSet == null || pawn.Dead || !HasQueenGene(pawn))
+            {
+                return;
+            }
+            // A queen's nanoprobes are as strong as the hive's: chronic conditions and lost parts are fixed at once.
+            bool hadChronic = pawn.health.hediffSet.hediffs.Any(IsNanoprobeCurable);
+            bool hadLost = pawn.health.hediffSet.GetMissingPartsCommonAncestors().Any();
+            if (hadChronic || hadLost)
+            {
+                NanoprobeHeal(pawn);
+                if (pawn.Faction != null && pawn.Faction.IsPlayer)
+                {
+                    Messages.Message($"{pawn.LabelShortCap}'s nanoprobes have repaired her body.", pawn, MessageTypeDefOf.PositiveEvent);
+                }
+            }
+
+            float amount = SlorgDefOf.Slorg_Collective.queenWoundHealPerHour * intervalTicks / GenDate.TicksPerHour;
+            foreach (Hediff hediff in pawn.health.hediffSet.hediffs.ToList())
+            {
+                if (hediff is Hediff_Injury injury && !injury.IsPermanent())
+                {
+                    injury.Heal(amount);
+                }
+            }
+        }
+
         public static bool HasQueenGene(Pawn pawn)
         {
             return IsQueen(pawn) || (pawn?.genes != null && pawn.genes.HasActiveGene(SlorgDefOf.Slorg_LiberatedSovereign));

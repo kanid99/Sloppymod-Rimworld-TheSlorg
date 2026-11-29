@@ -56,6 +56,9 @@ namespace TheSlorg
         public float captiveQueenSummonCooldownDays = 3f;
         public int captiveQueenMaxDrones = 6;
 
+        /// <summary>Severity every open wound on a queen heals per hour. A bad gunshot (~15-30) closes in 1-2 hours.</summary>
+        public float queenWoundHealPerHour = 15f;
+
         /// <summary>Hours a queen's nanoprobes take to grow one implant.</summary>
         public float implantGrowthHours = 6f;
 

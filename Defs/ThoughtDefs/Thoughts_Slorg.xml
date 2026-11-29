@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- A queen linked to the hive. Together with the patch that blocks negative mood thoughts for her, she is
+	     permanently content. -->
+	<ThoughtDef>
+		<defName>Slorg_HiveQueen</defName>
+		<workerClass>TheSlorg.ThoughtWorker_HiveQueen</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>one with the collective</label>
+				<description>A thousand minds hum in harmony around mine. Nothing can trouble the queen of the collective.</description>
+				<baseMoodEffect>30</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- A queen severed from the hive. -->
+	<ThoughtDef>
+		<defName>Slorg_FreedQueen</defName>
+		<workerClass>TheSlorg.ThoughtWorker_FreedQueen</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>free at last</label>
+				<description>The voices are gone. For the first time, the only mind in my head is my own.</description>
+				<baseMoodEffect>20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+</Defs>

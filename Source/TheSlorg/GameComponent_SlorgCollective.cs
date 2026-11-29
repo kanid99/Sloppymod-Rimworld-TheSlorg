@@ -182,6 +182,19 @@ namespace TheSlorg
                     SlorgUtility.MakeFemale(pawn);
                 }
                 SlorgUtility.MaintainTiara(pawn);
+                SlorgUtility.QueenFastHeal(pawn, SlorgDefOf.Slorg_Collective.refreshIntervalTicks);
+                if (QueenMood.IsHiveQueen(pawn))
+                {
+                    // Anything bad she picked up before the hive took hold of her mood is gone.
+                    MemoryThoughtHandler memories = pawn.needs?.mood?.thoughts?.memories;
+                    if (memories != null)
+                    {
+                        foreach (Thought_Memory memory in memories.Memories.Where(m => QueenMood.IsNegativeMood(m.def)).ToList())
+                        {
+                            memories.RemoveMemory(memory);
+                        }
+                    }
+                }
                 SlorgImplants.UpdateSkillBonus(pawn);
                 if (!SlorgUtility.IsLinkedDrone(pawn))
                 {

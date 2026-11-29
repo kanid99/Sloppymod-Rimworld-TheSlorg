@@ -308,6 +308,22 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 - [ ] Kill a queen and strip the corpse: the tiara isn't dropped as an item.
 - [ ] Send her outside in a vacuum (Odyssey): no vacuum exposure.
 
+## 5h. Queen healing and moods
+
+**How it works**
+- **Wounds:** every open (non-permanent) injury on any queen heals by 15 severity per hour (`queenWoundHealPerHour`), so even a bad gunshot closes in 1-2 hours. Scars aren't affected. This is on top of her super-fast healing gene.
+- **Chronic conditions and lost parts:** a queen's nanoprobes work at full strength, linked or freed: chronic conditions (bad back, cataracts and so on) are cleared and lost parts replaced with Slorg prosthetics within seconds, with a message for your queen.
+- **Hive queen mood** (a queen linked to the hive, not captured or severed): +30 *one with the collective*, and **no negative mood thoughts at all**. Bad memories she had before are cleared.
+- **Freed queen mood:** +20 *free at last*, permanently.
+- The **Inject nanoprobes** and **Assimilate** abilities can now target wild men (the game's targeting treats wild men like animals).
+
+**Test:**
+- [ ] Shoot a freed queen (or dev: damage her). Her wounds visibly shrink and are gone within ~2 hours.
+- [ ] A queen with a bad back loses it within a few seconds of loading this build, with a message.
+- [ ] Freed queen's needs tab: *free at last* +20.
+- [ ] Enemy queen (raid): her needs tab shows *one with the collective* +30 and no negative thoughts.
+- [ ] Down a wild man and use **Inject nanoprobes** on him with your freed queen: it works.
+
 ## 6. Sever link surgery (freeing drones)
 
 **How it works**

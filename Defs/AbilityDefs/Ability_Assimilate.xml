@@ -16,7 +16,7 @@
 			<range>-1</range>
 			<warmupTime>3</warmupTime>
 			<targetParams>
-				<canTargetAnimals>false</canTargetAnimals>
+				<canTargetAnimals>true</canTargetAnimals>
 				<canTargetSelf>false</canTargetSelf>
 				<canTargetBuildings>false</canTargetBuildings>
 				<canTargetMechs>false</canTargetMechs>
@@ -43,7 +43,7 @@
 			<range>-1</range>
 			<warmupTime>3</warmupTime>
 			<targetParams>
-				<canTargetAnimals>false</canTargetAnimals>
+				<canTargetAnimals>true</canTargetAnimals>
 				<canTargetSelf>false</canTargetSelf>
 				<canTargetBuildings>false</canTargetBuildings>
 				<canTargetMechs>false</canTargetMechs>
