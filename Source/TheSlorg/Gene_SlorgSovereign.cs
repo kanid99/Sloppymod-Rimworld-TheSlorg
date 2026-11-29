@@ -14,6 +14,7 @@ namespace TheSlorg
         {
             base.PostAdd();
             SlorgUtility.MakeFemale(pawn);
+            SlorgUtility.MaintainTiara(pawn);
         }
     }
 }

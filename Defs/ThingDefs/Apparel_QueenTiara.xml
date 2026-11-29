@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- The queen's tiara: headgear every Slorg queen wears, locked on. It can't be damaged, takes the helmet slot,
+	     and crumbles if it ever leaves a queen's head (dropped, stripped, or worn by anyone else). -->
+	<ThingDef ParentName="ApparelBase">
+		<defName>Slorg_QueenTiara</defName>
+		<label>queen's tiara</label>
+		<description>A circlet of violet alloy and green nanoprobe crystal, grown on a Slorg queen's head and bonded to her implants. It projects a sealing field around her head: full protection from vacuum, filtered air and an even temperature. It also amplifies her psychic presence and her command of machines.\n\nIt can't be damaged or taken off. If it ever leaves a queen's head, it crumbles to dust.</description>
+		<graphicData>
+			<texPath>Things/Item/Slorg_QueenTiara</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<useHitPoints>false</useHitPoints>
+		<destroyOnDrop>true</destroyOnDrop>
+		<tradeability>None</tradeability>
+		<smeltable>false</smeltable>
+		<burnableByRecipe>false</burnableByRecipe>
+		<generateCommonality>0</generateCommonality>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Mass>0.3</Mass>
+			<Flammability>0</Flammability>
+			<MarketValue>0</MarketValue>
+			<ArmorRating_Sharp>1.2</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.75</ArmorRating_Heat>
+			<Insulation_Cold>12</Insulation_Cold>
+			<Insulation_Heat>12</Insulation_Heat>
+			<EquipDelay>1</EquipDelay>
+		</statBases>
+		<equippedStatOffsets>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+			<ToxicEnvironmentResistance>0.5</ToxicEnvironmentResistance>
+			<SocialImpact>0.2</SocialImpact>
+			<PsychicSensitivity>0.25</PsychicSensitivity>
+			<MechBandwidth>2</MechBandwidth>
+		</equippedStatOffsets>
+		<apparel>
+			<bodyPartGroups>
+				<li>FullHead</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Things/Pawn/Humanlike/HeadAttachments/Slorg/Slorg_QueenCrest</wornGraphicPath>
+			<layers>
+				<li>Overhead</li>
+			</layers>
+			<careIfWornByCorpse>false</careIfWornByCorpse>
+			<careIfDamaged>false</careIfDamaged>
+			<canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+			<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+			<countsAsClothingForNudity>false</countsAsClothingForNudity>
+		</apparel>
+	</ThingDef>
+
+</Defs>

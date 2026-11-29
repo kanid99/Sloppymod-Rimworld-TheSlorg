@@ -293,6 +293,21 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 - [ ] Her gizmos show **Grow implant**. Pick the beam emitter: *growing implant* appears and fills up; after 6 hours she has the **disruptor beam** ability.
 - [ ] The button is disabled while growing, and once she has everything.
 
+## 5g. The queen's tiara (helmet)
+
+**How it works**
+- The tiara is **apparel**: *queen's tiara*, Overhead layer, covering the full head. Every pawn with a queen gene (hive sovereign or liberated sovereign) wears one, **locked** (can't be removed). It replaces any helmet she had: the helmet is dropped. Queens in existing saves get it within a few seconds of loading.
+- It has **no hit points** (never damaged, never wears out).
+- **Stats:** armor 120% sharp, 60% blunt, 75% heat on the head; insulation +12°C cold and heat; vacuum resistance +100% (Odyssey only); toxic environment resistance +50%; social impact +20%; psychic sensitivity +25%; mech bandwidth +2.
+- It can't be traded, smelted or worn by anyone else. If it's dropped or stripped (for example from her corpse), it **crumbles**. A non-queen who somehow gets one loses it at the next collective refresh.
+
+**Test:**
+- [ ] Select a queen: her gear tab shows *queen's tiara* with a lock. It's drawn on her head, and no other helmet can be put on her.
+- [ ] Give a freed queen a helmet before updating: after loading, the helmet is on the floor and she's wearing the tiara.
+- [ ] Check her stats: vacuum resistance (Odyssey), toxic resistance, social impact and psychic sensitivity include the tiara's bonuses.
+- [ ] Kill a queen and strip the corpse: the tiara isn't dropped as an item.
+- [ ] Send her outside in a vacuum (Odyssey): no vacuum exposure.
+
 ## 6. Sever link surgery (freeing drones)
 
 **How it works**

@@ -176,11 +176,12 @@ namespace TheSlorg
             SlorgImplants.PruneSkillCache();
             foreach (Pawn pawn in activePawns)
             {
-                if (pawn.gender == Gender.Male && (SlorgUtility.IsQueen(pawn) || (pawn.genes?.HasActiveGene(SlorgDefOf.Slorg_LiberatedSovereign) ?? false)))
+                if (pawn.gender == Gender.Male && SlorgUtility.HasQueenGene(pawn))
                 {
                     // Queens made before the gene enforced it.
                     SlorgUtility.MakeFemale(pawn);
                 }
+                SlorgUtility.MaintainTiara(pawn);
                 SlorgImplants.UpdateSkillBonus(pawn);
                 if (!SlorgUtility.IsLinkedDrone(pawn))
                 {

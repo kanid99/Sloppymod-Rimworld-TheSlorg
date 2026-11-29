@@ -35,6 +35,7 @@ namespace TheSlorg
         public static FactionDef Slorg_CollectiveFaction;
         public static ThingDef Slorg_QueenCore;
         public static ThingDef Slorg_ControlImplantItem;
+        public static ThingDef Slorg_QueenTiara;
         public static AbilityDef Slorg_Assimilate;
         public static AbilityDef Slorg_QueenInject;
 

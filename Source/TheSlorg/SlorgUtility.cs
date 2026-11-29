@@ -189,9 +189,43 @@ namespace TheSlorg
                 pawn.style.beardDef = BeardDefOf.NoBeard;
             }
             pawn.Drawer?.renderer?.SetAllGraphicsDirty();
-            if (pawn.Spawned && PawnUtility.ShouldSendNotificationAbout(pawn))
+            if (pawn.Spawned && pawn.Faction != null && pawn.Faction.IsPlayer)
             {
                 Messages.Message($"The queen's genes have remade {pawn.LabelShortCap}: a Slorg queen is always female.", pawn, MessageTypeDefOf.NeutralEvent);
+            }
+        }
+
+        public static bool HasQueenGene(Pawn pawn)
+        {
+            return IsQueen(pawn) || (pawn?.genes != null && pawn.genes.HasActiveGene(SlorgDefOf.Slorg_LiberatedSovereign));
+        }
+
+        /// <summary>
+        /// Every queen wears her tiara, locked on, in place of any helmet. Anyone else wearing one (or carrying it)
+        /// loses it: it crumbles away from anyone who isn't a queen.
+        /// </summary>
+        public static void MaintainTiara(Pawn pawn)
+        {
+            if (pawn?.apparel == null || pawn.Dead)
+            {
+                return;
+            }
+            Apparel worn = pawn.apparel.WornApparel.FirstOrDefault(a => a.def == SlorgDefOf.Slorg_QueenTiara);
+            if (!HasQueenGene(pawn))
+            {
+                worn?.Destroy();
+                Thing carried = pawn.inventory?.innerContainer.FirstOrDefault(t => t.def == SlorgDefOf.Slorg_QueenTiara);
+                carried?.Destroy();
+                return;
+            }
+            if (worn == null)
+            {
+                Apparel tiara = (Apparel)ThingMaker.MakeThing(SlorgDefOf.Slorg_QueenTiara);
+                pawn.apparel.Wear(tiara, dropReplacedApparel: true, locked: true);
+            }
+            else if (!pawn.apparel.IsLocked(worn))
+            {
+                pawn.apparel.Lock(worn);
             }
         }
 
