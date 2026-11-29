@@ -40,6 +40,8 @@ Each Slorg faction shares one collective, and it only knows what its living dron
 - While a drone is severed, capture it and do the **Sever link** surgery. It needs the *Neural severance* research (in the Slorg research tab), Medicine 10 and 2 glitterworld medicine. The drone becomes a **disconnected drone** you can recruit, with its resistance lowered.
 - Severed drones that aren't operated on reconnect when the severance wears off.
 - The collective always raises a **new queen**.
+- **A queen is always female.** Anyone who gains a queen gene, from a xenogerm or any other way, becomes female (body, head, no beard).
+- **A freed queen grows her own implants.** Her **Grow implant** button lists the queen implants she lacks (weapons, armor, shield, senses; not the control implant), and her nanoprobes grow the chosen one in about 6 hours, one at a time. A queen made from a xenogerm starts with none.
 - **A freed queen in your colony makes drones of her own.** Her **Inject nanoprobes** ability turns a downed person, or one of your colonists, prisoners or slaves, into a full drone bound to her (up to 6). Her **Set a drone free** button undoes it: they get their genes, looks and name back, and return to where they were before: colonist, prisoner, slave, or their old faction.
 - **Captive queens** can be held on a **queen containment platform** (research *Queen containment*). While it's powered she's in stasis: fully suppressed, no warden needed, and she can still summon drones for you. If the power fails, her suppression drains and she breaks free.
 

@@ -302,6 +302,7 @@ namespace TheSlorg
             if (FreedQueen.IsPlayerQueen(__instance) && __instance.IsColonistPlayerControlled)
             {
                 yield return FreedQueen.SetFreeCommand(__instance);
+                yield return ImplantGrowth.Command(__instance);
             }
         }
     }

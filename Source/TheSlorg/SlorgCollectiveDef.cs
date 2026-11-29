@@ -56,6 +56,9 @@ namespace TheSlorg
         public float captiveQueenSummonCooldownDays = 3f;
         public int captiveQueenMaxDrones = 6;
 
+        /// <summary>Hours a queen's nanoprobes take to grow one implant.</summary>
+        public float implantGrowthHours = 6f;
+
         /// <summary>How many drones a freed queen in the colony can make and hold at once.</summary>
         public int freedQueenMaxDrones = 6;
 

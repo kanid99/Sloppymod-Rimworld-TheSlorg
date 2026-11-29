@@ -157,6 +157,44 @@ namespace TheSlorg
             SlorgDesignation.Designate(pawn, rememberName: true);
         }
 
+        /// <summary>
+        /// A Slorg queen is always female. Switches a male pawn over: gender, a female body and head, and no beard.
+        /// </summary>
+        public static void MakeFemale(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.gender != Gender.Male)
+            {
+                return;
+            }
+            pawn.gender = Gender.Female;
+            if (pawn.story != null)
+            {
+                if (pawn.story.bodyType == BodyTypeDefOf.Male)
+                {
+                    pawn.story.bodyType = BodyTypeDefOf.Female;
+                }
+                if (pawn.story.headType != null && pawn.story.headType.gender == Gender.Male)
+                {
+                    HeadTypeDef head = DefDatabase<HeadTypeDef>.AllDefs
+                        .Where(h => h.randomChosen && h.gender == Gender.Female)
+                        .RandomElementWithFallback();
+                    if (head != null)
+                    {
+                        pawn.story.headType = head;
+                    }
+                }
+            }
+            if (pawn.style != null)
+            {
+                pawn.style.beardDef = BeardDefOf.NoBeard;
+            }
+            pawn.Drawer?.renderer?.SetAllGraphicsDirty();
+            if (pawn.Spawned && PawnUtility.ShouldSendNotificationAbout(pawn))
+            {
+                Messages.Message($"The queen's genes have remade {pawn.LabelShortCap}: a Slorg queen is always female.", pawn, MessageTypeDefOf.NeutralEvent);
+            }
+        }
+
         /// <summary>Slorg are completely hairless.</summary>
         public static void MakeHairless(Pawn pawn)
         {

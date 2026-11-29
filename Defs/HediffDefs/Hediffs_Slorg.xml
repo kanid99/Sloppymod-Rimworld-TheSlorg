@@ -238,6 +238,20 @@
 		</stages>
 	</HediffDef>
 
+	<!-- A queen's nanoprobes growing an implant inside her. -->
+	<HediffDef>
+		<defName>Slorg_ImplantGrowth</defName>
+		<label>growing implant</label>
+		<description>The queen's nanoprobes are building a Slorg implant inside her. When they finish, it is installed.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.9, 0.6)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="TheSlorg.HediffCompProperties_ImplantGrowth" />
+		</comps>
+	</HediffDef>
+
 	<!-- A drone's hive designation, and the name it had before assimilation. -->
 	<HediffDef>
 		<defName>Slorg_Designation</defName>

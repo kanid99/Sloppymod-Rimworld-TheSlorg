@@ -24,6 +24,7 @@ namespace TheSlorg
         public static HediffDef Slorg_QueenBound;
         public static HediffDef Slorg_QueenSuppression;
         public static HediffDef Slorg_ControlImplant;
+        public static HediffDef Slorg_ImplantGrowth;
 
         public static JobDef Slorg_SecretInject;
         public static JobDef Slorg_SuppressQueen;

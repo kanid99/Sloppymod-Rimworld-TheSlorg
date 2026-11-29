@@ -43,6 +43,9 @@
 		<queenSeedingMtbDaysAtDanger>3</queenSeedingMtbDaysAtDanger>
 		<queenSeedingMtbDaysAtZero>0.5</queenSeedingMtbDaysAtZero>
 
+		<!-- Hours a queen's nanoprobes take to grow one implant. -->
+		<implantGrowthHours>6</implantGrowthHours>
+
 		<!-- How many drones a freed queen in the colony can make and hold at once. -->
 		<freedQueenMaxDrones>6</freedQueenMaxDrones>
 

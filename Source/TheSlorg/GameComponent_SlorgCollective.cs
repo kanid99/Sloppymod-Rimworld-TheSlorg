@@ -176,6 +176,11 @@ namespace TheSlorg
             SlorgImplants.PruneSkillCache();
             foreach (Pawn pawn in activePawns)
             {
+                if (pawn.gender == Gender.Male && (SlorgUtility.IsQueen(pawn) || (pawn.genes?.HasActiveGene(SlorgDefOf.Slorg_LiberatedSovereign) ?? false)))
+                {
+                    // Queens made before the gene enforced it.
+                    SlorgUtility.MakeFemale(pawn);
+                }
                 SlorgImplants.UpdateSkillBonus(pawn);
                 if (pawn.Faction != null && pawn.Faction.IsPlayer && !pawn.IsPrisoner && SlorgUtility.HasLinkGene(pawn)
                     && !pawn.health.hediffSet.HasHediff(SlorgDefOf.Slorg_NanoprobeInfection)

@@ -269,6 +269,17 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 - [ ] Inject 6, then try a 7th: refused.
 - [ ] Kill the queen with drones around: they become disconnected drones and stay friendly.
 
+## 5f. Queen gender and implant growth
+
+**How it works**
+- **Queens are always female.** Gaining *hive sovereign* or *liberated sovereign* (xenogerm, xenotype change, anything) turns a male pawn female: female body (fat, thin and hulk stay), a female head, no beard, and a message. Male queens already in a save are fixed within a few seconds of loading.
+- **Grow implant** (button on a freed queen who is your colonist): pick one of the queen implants she doesn't have (dermal plating, ocular implant, shield emitter, beam emitter, neural lash, assimilation tubules, tactical cortex, plasma emitter). Her health tab shows *growing implant (name, %)*. After **6 hours** (`implantGrowthHours`) it's installed and you get a message. One at a time. The control implant can't be grown.
+
+**Test:**
+- [ ] Implant a Slorg queen xenogerm into a male colonist: he becomes female, then (as a colonist) a freed queen.
+- [ ] Her gizmos show **Grow implant**. Pick the beam emitter: *growing implant* appears and fills up; after 6 hours she has the **disruptor beam** ability.
+- [ ] The button is disabled while growing, and once she has everything.
+
 ## 6. Sever link surgery (freeing drones)
 
 **How it works**

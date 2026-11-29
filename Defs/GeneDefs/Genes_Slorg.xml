@@ -40,6 +40,7 @@
 	<!-- Queen only. -->
 	<GeneDef ParentName="Slorg_GeneBase">
 		<defName>Slorg_HiveSovereign</defName>
+		<geneClass>TheSlorg.Gene_SlorgSovereign</geneClass>
 		<label>hive sovereign</label>
 		<description>The carrier is the voice and will of the collective. Nearby drones fight harder in her presence, but the whole structure depends on her: when she falls, the drones around her are severed from the collective.</description>
 		<iconPath>UI/Icons/Genes/Slorg_HiveSovereign</iconPath>
@@ -154,6 +155,7 @@
 	<!-- A queen severed from the hive. The reward for freeing her rather than killing her. -->
 	<GeneDef ParentName="Slorg_GeneBase">
 		<defName>Slorg_LiberatedSovereign</defName>
+		<geneClass>TheSlorg.Gene_SlorgSovereign</geneClass>
 		<label>liberated sovereign</label>
 		<description>A Slorg queen cut from the hive. The implants and instincts that once commanded thousands of drones are hers alone now, and they turn easily to commanding machines.\n\nNothing is left in her head to call her back to the collective.</description>
 		<iconPath>UI/Icons/Genes/Slorg_HiveSovereign</iconPath>
