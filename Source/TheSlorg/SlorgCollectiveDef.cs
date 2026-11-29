@@ -120,6 +120,10 @@ namespace TheSlorg
         /// Linked drones replace lost parts at once.</summary>
         public float nanoprobeLimbMtbDays = 2f;
 
+        /// <summary>Extra conditions Slorg are immune to, on top of disease incidents, infections and anything that
+        /// makes a pawn feel sick. Names that don't exist (a DLC that isn't active) are skipped.</summary>
+        public List<string> extraDiseases = new List<string>();
+
         /// <summary>Conditions nanoprobes cure in linked drones, on top of anything marked chronic.</summary>
         public List<HediffDef> nanoprobeCures = new List<HediffDef>();
 
