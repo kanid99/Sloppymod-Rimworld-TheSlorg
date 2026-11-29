@@ -50,7 +50,7 @@ Useful vanilla dev tools:
 | Xenotype | Where it comes from | Looks | Key genes |
 |---|---|---|---|
 | **Slorg drone** | Slorg raids and settlements, and completed infections | Pale grey, hairless, gaunt | Collective link (Assimilate), nanoprobes, drone conditioning, plus vanilla: never sleep, disease-free, tox resistance and more. **Not ageless.** |
-| **Slorg queen** | Faction leader; very large raids | **Dark violet skin, glowing spined crown** | Drone genes plus **Hive sovereign**, queen skin, ageless, robust, super-fast healing, extreme psychic ability |
+| **Slorg queen** | Faction leader; very large raids | **Dark violet skin, silver tiara with glowing green gems** | Drone genes plus **Hive sovereign**, queen skin, ageless, robust, super-fast healing, extreme psychic ability |
 | **Slorg thrall** | Anyone who succumbs to the infection or rises up as a sleeper | **Keeps their own look** | Collective link, nanoprobes, drone conditioning, reduced pain, dead calm, partial tox resistance |
 | **Disconnected drone** | Freed drones (surgery, the core falls, or joining you) | Like a drone, but **hair grows back** (random hairstyle, and a beard where that fits) | Drone genes minus link and conditioning, plus **Severed link** |
 
@@ -163,7 +163,7 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 **How it works**
 - She's the faction leader: *Slorg queen* xenotype, female, spacer gear, high skills.
 - She joins **Combat raids of 5000+ points, 50% of the time**. The debug action forces it. When she's on your map you get a **"The Slorg queen is here"** letter.
-- She's easy to spot: violet skin and a tall glowing crown.
+- She's easy to spot: violet skin and a silver tiara set with green gems.
 - **Anyone she injects becomes a full drone immediately.**
 - **Killed or captured** on a map: every Slorg drone on that map is **severed from collective immediately**, and a captured queen's suppression meter appears at once. They're downed (consciousness capped at 10%) for **about 1.7–2.3 days**. You get a *Slorg queen fallen* letter.
 - A **new queen** is raised straight away. She's a new pawn, not the same one.
@@ -193,7 +193,7 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 - **Freeing her is worth it.** A queen cut from the hive with **Sever link** (while she's severed, right after capture) or by the fall of the queen core becomes a **Freed queen**:
   - She keeps her implants with **no risk of the collective's call**.
   - Her implants work as a **mechlink**, so she's a mechanitor, with **+6 mech bandwidth**, **+2 control groups**, and **×1.5 mech repair speed**.
-  - She keeps being ageless, robust, extremely psychic, super-fast healing, disease-free and sleepless, plus her crown and violet skin.
+  - She keeps being ageless, robust, extremely psychic, super-fast healing, disease-free and sleepless, plus her tiara and violet skin.
   - Her resistance drops, so she's recruitable.
   - Once she's your colonist, she can make and free drones of her own (section 5e).
 - Your drones can't use Assimilate. Only the collective itself assimilates.
