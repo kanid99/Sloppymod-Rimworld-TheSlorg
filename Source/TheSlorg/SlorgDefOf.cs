@@ -58,6 +58,7 @@ namespace TheSlorg
         public static SlorgCollectiveDef Slorg_Collective;
 
         public static BodyPartDef Brain;
+        public static DamageDef Slorg_NeuralShock;
 
         static SlorgDefOf()
         {

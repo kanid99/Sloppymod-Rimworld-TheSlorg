@@ -208,6 +208,7 @@ namespace TheSlorg
             {
                 count += SlorgDefOf.Slorg_Collective.queenLinkQueenPresenceBonus;
             }
+            count += QueenPowers.FocusBonus(queen);
             return count;
         }
     }

@@ -352,6 +352,31 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 - [ ] Expand to level 2, inject a 4th+ drone: the tooltip now shows a daily risk.
 - [ ] Dev: lower `collectiveSuccumbMtbDays` to 0.1 (or wait) to see her succumb: new faction, everyone hostile, letter. Kill her: *The rogue hive is gone*.
 
+## 5j. Hive queen psycasts (Vanilla Psycasts Expanded)
+
+Only with **Vanilla Psycasts Expanded** active (the defs load from `Mods/VPE` through `LoadFolders.xml`). Without VPE, none of this loads and nothing else changes.
+
+**How it works**
+- A new VPE path, **hive queen**, in the Psycasts tab. It's locked to pawns with the *liberated sovereign* gene (freed queens): "Freed Slorg queens only" for everyone else.
+- Each level of her collective implant gives a psylink level, which is a VPE point to unlock psycasts. Each psycast needs the previous one.
+
+| Level | Psycast | Effect | Cooldown |
+|---|---|---|---|
+| 1 | **Collective focus** | For a day, her collective counts as **+5 minds** for the link boosts (*collective focus* on her health tab) | 1 day |
+| 2 | **Direct command** | Her drones within **25 cells** get *under direct command* for ~4 h: +25% moving, +20% sight, +10% consciousness, aiming time ×0.7 | 6 h |
+| 3 | **Nanoprobe swarm** | Every open wound on her drones on the map heals by 20 | 12 h |
+| 4 | **Neural shriek** | Every enemy within **9 cells** takes 30 neural shock | 6 h |
+| 5 | **Transwarp** | Every drone of hers on the map is pulled to within a few cells of her | 12 h |
+
+**Test:**
+- [ ] With VPE: a freed queen's Psycasts tab shows the **hive queen** path. Another psycaster sees it locked.
+- [ ] Grow the collective to level 1+: she has a point; unlock **collective focus** and cast it. Her drones' *queen's collective* count goes up by 5.
+- [ ] **Direct command** near drones: they get *under direct command*.
+- [ ] Hurt some drones, cast **nanoprobe swarm**: wounds shrink, with healing icons.
+- [ ] **Neural shriek** next to raiders: they get neural shock.
+- [ ] Spread drones across the map, cast **transwarp**: they appear around her.
+- [ ] Without VPE: no errors in the log, and the game plays as before.
+
 ## 6. Sever link surgery (freeing drones)
 
 **How it works**

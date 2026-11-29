@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- The Slorg Queen psycast path for Vanilla Psycasts Expanded. Only loaded when VPE is active (LoadFolders.xml).
+	     Locked to freed queens; each level of her collective implant grants a psylink level to spend here.
+	     Every psycast is a VEF blank ability that puts one of our Slorg_Power* hediffs on her (Defs/HediffDefs/QueenPowers_Slorg.xml). -->
+	<VanillaPsycastsExpanded.PsycasterPathDef>
+		<defName>Slorg_QueenPath</defName>
+		<label>hive queen</label>
+		<description>Hive queen psycasts command, heal and gather a freed queen's own collective of drones.</description>
+		<background>UI/Backgrounds/Slorg_QueenPath</background>
+		<altBackground>UI/Backgrounds/Slorg_QueenPath</altBackground>
+		<tab>Psycasts</tab>
+		<requiredGene>Slorg_LiberatedSovereign</requiredGene>
+		<lockedReason>Freed Slorg queens only</lockedReason>
+		<tooltip>A queen cut from the hive who builds a collective of her own learns to wield it: drawing her drones' minds together, commanding them directly, mending them with nanoprobes, screaming through their link and calling them to her side.</tooltip>
+	</VanillaPsycastsExpanded.PsycasterPathDef>
+
+	<VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+		<defName>Slorg_PsyFocus</defName>
+		<label>collective focus</label>
+		<description>Draw the collective tight around her. For a day, her collective counts as five more minds, sharpening the link boosts of every drone she holds.</description>
+		<iconPath>UI/Abilities/Slorg_Psy_Focus</iconPath>
+		<targetMode>Self</targetMode>
+		<castTime>30</castTime>
+		<cooldownTime>60000</cooldownTime>
+		<durationTime>60000</durationTime>
+		<abilityClass>VEF.Abilities.Ability_Blank</abilityClass>
+		<showUndrafted>true</showUndrafted>
+		<modExtensions>
+			<li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+				<path>Slorg_QueenPath</path>
+				<level>1</level>
+				<order>1</order>
+				<psyfocusCost>0.2</psyfocusCost>
+				<entropyGain>15</entropyGain>
+				<psychic>true</psychic>
+			</li>
+			<li Class="VEF.Abilities.AbilityExtension_Hediff">
+				<hediff>Slorg_PowerFocus</hediff>
+			</li>
+		</modExtensions>
+	</VEF.Abilities.AbilityDef>
+
+	<VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+		<defName>Slorg_PsyCommand</defName>
+		<label>direct command</label>
+		<description>Take direct command of every drone of hers within 25 cells. For about four hours they move faster, aim quicker and see further.</description>
+		<iconPath>UI/Abilities/Slorg_Psy_Command</iconPath>
+		<targetMode>Self</targetMode>
+		<castTime>30</castTime>
+		<cooldownTime>15000</cooldownTime>
+		<durationTime>60</durationTime>
+		<radius>25</radius>
+		<abilityClass>VEF.Abilities.Ability_Blank</abilityClass>
+		<showUndrafted>true</showUndrafted>
+		<modExtensions>
+			<li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+				<path>Slorg_QueenPath</path>
+				<level>2</level>
+				<order>1</order>
+				<psyfocusCost>0.25</psyfocusCost>
+				<entropyGain>20</entropyGain>
+				<psychic>true</psychic>
+				<prerequisites>
+					<li>Slorg_PsyFocus</li>
+				</prerequisites>
+			</li>
+			<li Class="VEF.Abilities.AbilityExtension_Hediff">
+				<hediff>Slorg_PowerCommand</hediff>
+			</li>
+		</modExtensions>
+	</VEF.Abilities.AbilityDef>
+
+	<VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+		<defName>Slorg_PsySwarm</defName>
+		<label>nanoprobe swarm</label>
+		<description>Flood every drone of hers on the map with nanoprobes, closing their wounds.</description>
+		<iconPath>UI/Abilities/Slorg_Psy_Swarm</iconPath>
+		<targetMode>Self</targetMode>
+		<castTime>30</castTime>
+		<cooldownTime>30000</cooldownTime>
+		<durationTime>60</durationTime>
+		<abilityClass>VEF.Abilities.Ability_Blank</abilityClass>
+		<showUndrafted>true</showUndrafted>
+		<modExtensions>
+			<li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+				<path>Slorg_QueenPath</path>
+				<level>3</level>
+				<order>1</order>
+				<psyfocusCost>0.3</psyfocusCost>
+				<entropyGain>25</entropyGain>
+				<psychic>true</psychic>
+				<prerequisites>
+					<li>Slorg_PsyCommand</li>
+				</prerequisites>
+			</li>
+			<li Class="VEF.Abilities.AbilityExtension_Hediff">
+				<hediff>Slorg_PowerSwarm</hediff>
+			</li>
+		</modExtensions>
+	</VEF.Abilities.AbilityDef>
+
+	<VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+		<defName>Slorg_PsyShriek</defName>
+		<label>neural shriek</label>
+		<description>Unleash a psychic shriek through the collective. Every enemy within 9 cells takes a heavy dose of neural shock, enough to down most people.</description>
+		<iconPath>UI/Abilities/Slorg_Psy_Shriek</iconPath>
+		<targetMode>Self</targetMode>
+		<castTime>30</castTime>
+		<cooldownTime>15000</cooldownTime>
+		<durationTime>60</durationTime>
+		<radius>9</radius>
+		<abilityClass>VEF.Abilities.Ability_Blank</abilityClass>
+		<showUndrafted>true</showUndrafted>
+		<modExtensions>
+			<li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+				<path>Slorg_QueenPath</path>
+				<level>4</level>
+				<order>1</order>
+				<psyfocusCost>0.35</psyfocusCost>
+				<entropyGain>35</entropyGain>
+				<psychic>true</psychic>
+				<prerequisites>
+					<li>Slorg_PsySwarm</li>
+				</prerequisites>
+			</li>
+			<li Class="VEF.Abilities.AbilityExtension_Hediff">
+				<hediff>Slorg_PowerShriek</hediff>
+			</li>
+		</modExtensions>
+	</VEF.Abilities.AbilityDef>
+
+	<VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+		<defName>Slorg_PsyTranswarp</defName>
+		<label>transwarp</label>
+		<description>Call every drone of hers on the map through transwarp, pulling them to her side at once.</description>
+		<iconPath>UI/Abilities/Slorg_Psy_Transwarp</iconPath>
+		<targetMode>Self</targetMode>
+		<castTime>30</castTime>
+		<cooldownTime>30000</cooldownTime>
+		<durationTime>60</durationTime>
+		<abilityClass>VEF.Abilities.Ability_Blank</abilityClass>
+		<showUndrafted>true</showUndrafted>
+		<modExtensions>
+			<li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+				<path>Slorg_QueenPath</path>
+				<level>5</level>
+				<order>1</order>
+				<psyfocusCost>0.4</psyfocusCost>
+				<entropyGain>30</entropyGain>
+				<psychic>true</psychic>
+				<prerequisites>
+					<li>Slorg_PsyShriek</li>
+				</prerequisites>
+			</li>
+			<li Class="VEF.Abilities.AbilityExtension_Hediff">
+				<hediff>Slorg_PowerTranswarp</hediff>
+			</li>
+		</modExtensions>
+	</VEF.Abilities.AbilityDef>
+
+</Defs>

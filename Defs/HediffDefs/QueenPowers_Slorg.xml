@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Effects of the freed queen's psycasts (the Slorg Queen path, loaded with Vanilla Psycasts Expanded from
+	     Mods/VPE). Each psycast puts one of these on her; TheSlorg.HediffComp_QueenPower does the work. They load
+	     without VPE too, unused. -->
+
+	<HediffDef Name="Slorg_PowerBase" Abstract="True">
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_PowerBase">
+		<defName>Slorg_PowerFocus</defName>
+		<label>collective focus</label>
+		<description>The queen is drawing her collective tighter around her. It counts as five more minds for the link's boosts.</description>
+		<comps>
+			<li Class="TheSlorg.HediffCompProperties_QueenPower">
+				<power>Focus</power>
+				<amount>5</amount>
+			</li>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_PowerBase">
+		<defName>Slorg_PowerCommand</defName>
+		<label>issuing command</label>
+		<description>The queen is taking direct command of her drones.</description>
+		<comps>
+			<li Class="TheSlorg.HediffCompProperties_QueenPower">
+				<power>Command</power>
+				<radius>25</radius>
+				<hediff>Slorg_Commanded</hediff>
+			</li>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60~60</disappearsAfterTicks>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_PowerBase">
+		<defName>Slorg_Commanded</defName>
+		<label>under direct command</label>
+		<description>The queen is guiding this drone's every move. It moves faster, aims quicker and sees more.</description>
+		<stages>
+			<li>
+				<statFactors>
+					<AimingDelayFactor>0.7</AimingDelayFactor>
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>0.25</offset>
+					</li>
+					<li>
+						<capacity>Sight</capacity>
+						<offset>0.2</offset>
+					</li>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.1</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>10000~10000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_PowerBase">
+		<defName>Slorg_PowerSwarm</defName>
+		<label>releasing nanoprobes</label>
+		<description>The queen is flooding her drones with nanoprobes.</description>
+		<comps>
+			<li Class="TheSlorg.HediffCompProperties_QueenPower">
+				<power>Swarm</power>
+				<amount>20</amount>
+			</li>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60~60</disappearsAfterTicks>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_PowerBase">
+		<defName>Slorg_PowerShriek</defName>
+		<label>neural shriek</label>
+		<description>The queen is unleashing a psychic shriek.</description>
+		<comps>
+			<li Class="TheSlorg.HediffCompProperties_QueenPower">
+				<power>Shriek</power>
+				<radius>9</radius>
+				<amount>30</amount>
+			</li>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60~60</disappearsAfterTicks>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef ParentName="Slorg_PowerBase">
+		<defName>Slorg_PowerTranswarp</defName>
+		<label>transwarp call</label>
+		<description>The queen is calling her drones through transwarp.</description>
+		<comps>
+			<li Class="TheSlorg.HediffCompProperties_QueenPower">
+				<power>Transwarp</power>
+			</li>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60~60</disappearsAfterTicks>
+			</li>
+		</comps>
+	</HediffDef>
+
+</Defs>
