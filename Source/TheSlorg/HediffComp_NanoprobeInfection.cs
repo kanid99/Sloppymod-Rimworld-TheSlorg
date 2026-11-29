@@ -412,7 +412,9 @@ namespace TheSlorg
     {
         public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
         {
-            return thing is Pawn pawn && pawn.health.hediffSet.HasHediff(SlorgDefOf.Slorg_NanoprobeInfection) && base.AvailableOnNow(thing, part);
+            return thing is Pawn pawn
+                && (pawn.health.hediffSet.HasHediff(SlorgDefOf.Slorg_NanoprobeInfection) || pawn.health.hediffSet.HasHediff(SlorgDefOf.Slorg_InertNanoprobes))
+                && base.AvailableOnNow(thing, part);
         }
 
         public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
@@ -420,6 +422,12 @@ namespace TheSlorg
             if (billDoer != null && CheckSurgeryFail(billDoer, pawn, ingredients, part, bill))
             {
                 return;
+            }
+            Hediff inert = pawn.health.hediffSet.GetFirstHediffOfDef(SlorgDefOf.Slorg_InertNanoprobes);
+            if (inert != null)
+            {
+                pawn.health.RemoveHediff(inert);
+                Messages.Message($"The inert nanoprobes have been flushed out of {pawn.LabelShortCap}.", pawn, MessageTypeDefOf.PositiveEvent);
             }
             pawn.health.hediffSet.GetFirstHediffOfDef(SlorgDefOf.Slorg_NanoprobeInfection)?.TryGetComp<HediffComp_NanoprobeInfection>()?.Cure(announce: true);
         }

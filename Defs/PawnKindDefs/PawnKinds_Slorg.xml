@@ -37,6 +37,16 @@
 			<li Class="TheSlorg.SlorgImplantSetExtension">
 				<implants>
 					<li>
+						<hediff>Slorg_BionicLeg</hediff>
+						<part>Leg</part>
+						<chance>0.15</chance>
+					</li>
+					<li>
+						<hediff>Slorg_BionicSpine</hediff>
+						<part>Spine</part>
+						<chance>0.1</chance>
+					</li>
+					<li>
 						<hediff>Slorg_DermalPlating</hediff>
 					</li>
 					<li>
@@ -79,6 +89,26 @@
 			<modExtensions>
 			<li Class="TheSlorg.SlorgImplantSetExtension">
 				<implants>
+					<li>
+						<hediff>Slorg_BionicLeg</hediff>
+						<part>Leg</part>
+						<chance>0.25</chance>
+					</li>
+					<li>
+						<hediff>Slorg_BionicLeg</hediff>
+						<part>Leg</part>
+						<chance>0.25</chance>
+					</li>
+					<li>
+						<hediff>Slorg_BionicHeart</hediff>
+						<part>Heart</part>
+						<chance>0.15</chance>
+					</li>
+					<li>
+						<hediff>Slorg_BionicEar</hediff>
+						<part>Ear</part>
+						<chance>0.2</chance>
+					</li>
 					<li>
 						<hediff>Slorg_DermalPlating</hediff>
 					</li>
@@ -123,6 +153,31 @@
 		<modExtensions>
 			<li Class="TheSlorg.SlorgImplantSetExtension">
 				<implants>
+					<li>
+						<hediff>Slorg_BionicLeg</hediff>
+						<part>Leg</part>
+						<chance>0.4</chance>
+					</li>
+					<li>
+						<hediff>Slorg_BionicLeg</hediff>
+						<part>Leg</part>
+						<chance>0.4</chance>
+					</li>
+					<li>
+						<hediff>Slorg_BionicHeart</hediff>
+						<part>Heart</part>
+						<chance>0.3</chance>
+					</li>
+					<li>
+						<hediff>Slorg_BionicSpine</hediff>
+						<part>Spine</part>
+						<chance>0.3</chance>
+					</li>
+					<li>
+						<hediff>Slorg_BionicLung</hediff>
+						<part>Lung</part>
+						<chance>0.2</chance>
+					</li>
 					<li>
 						<hediff>Slorg_DermalPlating</hediff>
 					</li>

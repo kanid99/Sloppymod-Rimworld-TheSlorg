@@ -238,6 +238,77 @@
 		</stages>
 	</HediffDef>
 
+	<!-- Nanoprobes woken in a non-Slorg's Slorg tech. Severity is driven from code (TheSlorg.InertNanoprobes):
+	     it grows while they carry Slorg implants or bionics and dies back without them. At 1 they become a drone. -->
+	<HediffDef>
+		<defName>Slorg_InertNanoprobes</defName>
+		<label>inert nanoprobes</label>
+		<description>Nanoprobes from Slorg tech have woken and are slowly spreading through the body. Left alone, they will make this person a drone.\n\nThey feed on the Slorg implants and bionics: remove those and they die back. A Purge nanoprobes surgery flushes them at once.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.9, 0.5)</defaultLabelColor>
+		<isBad>true</isBad>
+		<makesSickThought>false</makesSickThought>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<label>stirring</label>
+			</li>
+			<li>
+				<minSeverity>0.3</minSeverity>
+				<label>spreading</label>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.05</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<minSeverity>0.7</minSeverity>
+				<label>taking hold</label>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.15</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- A drone's nanoprobes growing a bionic. Unlike a queen, the drone is weakened while it grows. -->
+	<HediffDef>
+		<defName>Slorg_ImplantGrowthDrone</defName>
+		<label>growing bionic</label>
+		<description>Nanoprobes are building a Slorg bionic inside this drone. The work drains it: it's slower and duller until the bionic is finished.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.9, 0.6)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+				<statFactors>
+					<WorkSpeedGlobal>0.7</WorkSpeedGlobal>
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.15</offset>
+					</li>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>-0.15</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+		<comps>
+			<li Class="TheSlorg.HediffCompProperties_ImplantGrowth" />
+		</comps>
+	</HediffDef>
+
 	<!-- A queen's nanoprobes growing an implant inside her. -->
 	<HediffDef>
 		<defName>Slorg_ImplantGrowth</defName>

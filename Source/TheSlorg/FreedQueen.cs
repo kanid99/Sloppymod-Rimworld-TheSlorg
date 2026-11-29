@@ -304,6 +304,10 @@ namespace TheSlorg
             {
                 yield return gizmo;
             }
+            if (ImplantGrowth.CanGrowBionics(__instance))
+            {
+                yield return ImplantGrowth.DroneCommand(__instance);
+            }
             if (FreedQueen.IsPlayerQueen(__instance) && __instance.IsColonistPlayerControlled)
             {
                 yield return FreedQueen.SetFreeCommand(__instance);

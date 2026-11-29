@@ -382,6 +382,27 @@ Only with **Vanilla Psycasts Expanded** active (the defs load from `Mods/VPE` th
 - [ ] Spread drones across the map, cast **transwarp**: they appear around her.
 - [ ] Without VPE: no errors in the log, and the game plays as before.
 
+## 5k. Slorg tech: drones' bionics, salvage, the fabricator, and the call
+
+**How it works**
+- **Drones grow bionics:** bound drones and disconnected drones (your colonists with the nanoprobes gene, not queens) get **Grow bionic**: the same Slorg bionics as the queen, one at a time, ~6 hours. While it grows they have *growing bionic*: −30% work speed, −15% consciousness, −15% moving. The queen's growth (*growing implant*) has no penalty.
+- **The queen shares her drones' knowledge** (since 0.9.30): she's part of her own collective, so she uses the best skill among her drones and they use hers.
+- **Drones carry bionics now:** raid drones can spawn with Slorg bionic legs, hearts, spines, ears or lungs (assault drones most often).
+- **Salvage:** *salvage Slorg bionic* surgery (Medicine 6, 1 medicine) on a patient with a Slorg bionic, usually a captured drone. The part is lost and a **salvaged Slorg bionic** drops. The vanilla *remove part* surgery also drops one.
+- **Refurbish** (research **Slorg reverse engineering**, 3000): at a vanilla **fabrication bench**, *refurbish Slorg bionic X*: 1 salvaged bionic + 2 components + 5 plasteel → any Slorg bionic item (Crafting 6).
+- **Slorg fabricator** (same research; Production tab; 3×1, 150 steel, 60 plasteel, 4 advanced components, 300 W): *make Slorg bionic X* from **20 plasteel + 2 advanced components**. **Only Slorg can work it** (anyone with Slorg genes: drones, freed queens, disconnected drones).
+- **Install:** *install Slorg bionic X* surgery (Medicine 6), like a vanilla bionic.
+- **The call:** a pawn **without Slorg genes** who carries any Slorg implant or bionic gets *whispers of the collective* (−4).
+- **Inert nanoprobes** (your colonists, prisoners and slaves only): on average every **30 days** (`inertContractMtbDays`) the nanoprobes in their Slorg tech may wake (*Nanoprobes stirring* letter). The infection grows **10% a day** while they still carry the tech (`inertGrowthPerDay`); the call becomes −10, then −18 past 50%. At 100% they **become a drone** like a completed assimilation (hostile on your home map). Remove all their Slorg tech and it dies back 25% a day (`inertDecayPerDay`); **Purge nanoprobes** removes it at once.
+
+**Test:**
+- [ ] A disconnected or bound drone has **Grow bionic**; while growing, its health tab shows *growing bionic* and it works slower.
+- [ ] Capture a drone with a Slorg bionic leg; run *salvage Slorg bionic*: salvage drops, leg missing (its nanoprobes may grow a prosthetic later).
+- [ ] Research *Slorg reverse engineering*. At a fabrication bench, refurbish the salvage into a Slorg bionic arm; install it on a colonist.
+- [ ] That colonist has *whispers of the collective* (−4).
+- [ ] Dev: lower `inertContractMtbDays` to 0.1: *Nanoprobes stirring*, *inert nanoprobes* on the health tab growing; mood −10. Remove the bionic: it shrinks and disappears. Or Purge nanoprobes.
+- [ ] Build the **Slorg fabricator**: a normal colonist can't do its bills ("requires…"), a drone or freed queen can.
+
 ## 6. Sever link surgery (freeing drones)
 
 **How it works**

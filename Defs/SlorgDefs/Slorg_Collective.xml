@@ -46,6 +46,12 @@
 		<!-- Severity every open wound on a queen heals per hour: a bad gunshot (15-30) closes in 1-2 hours. -->
 		<queenWoundHealPerHour>15</queenWoundHealPerHour>
 
+		<!-- Non-Slorg carrying Slorg implants or bionics: mean days until their nanoprobes wake (inert infection),
+		     growth per day while they still carry the tech (1 = they become a drone), and decay per day once it's removed. -->
+		<inertContractMtbDays>30</inertContractMtbDays>
+		<inertGrowthPerDay>0.1</inertGrowthPerDay>
+		<inertDecayPerDay>0.25</inertDecayPerDay>
+
 		<!-- Hours a queen's nanoprobes take to grow one implant. -->
 		<implantGrowthHours>6</implantGrowthHours>
 

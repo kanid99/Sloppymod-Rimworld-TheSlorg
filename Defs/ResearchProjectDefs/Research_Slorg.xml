@@ -42,4 +42,16 @@
 		<researchViewY>0</researchViewY>
 	</ResearchProjectDef>
 
+	<ResearchProjectDef>
+		<defName>Slorg_ReverseEngineering</defName>
+		<label>Slorg reverse engineering</label>
+		<description>Pick apart salvaged Slorg bionics. Unlocks refurbishing salvaged Slorg bionics at a fabrication bench, and the Slorg fabricator, where Slorg can build bionics from scratch.\n\nSlorg tech in anyone who isn't Slorg whispers, and its nanoprobes can wake.</description>
+		<baseCost>3000</baseCost>
+		<techLevel>Spacer</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<tab>Slorg_ResearchTab</tab>
+		<researchViewX>2</researchViewX>
+		<researchViewY>0</researchViewY>
+	</ResearchProjectDef>
+
 </Defs>

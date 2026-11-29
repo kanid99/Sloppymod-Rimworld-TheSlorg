@@ -1,0 +1,1652 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Slorg bionics as items: crafted by Slorg at the Slorg fabricator, refurbished from salvage at a fabrication
+	     bench, and installed by surgery. Salvage comes from cutting bionics out of drones. -->
+	<ThingDef ParentName="BodyPartBase">
+		<defName>Slorg_SalvagedBionic</defName>
+		<label>salvaged Slorg bionic</label>
+		<description>A Slorg bionic cut out of a drone: damaged, crusted with dead nanoprobes, but repairable. A fabrication bench can refurbish it into a working Slorg bionic once you understand the tech (Slorg reverse engineering).</description>
+		<graphicData>
+			<texPath>Things/Item/Slorg_SalvagedBionic</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Spacer</techLevel>
+		<statBases>
+			<MarketValue>400</MarketValue>
+			<Mass>1</Mass>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<ThingDef ParentName="BodyPartBase">
+		<defName>Slorg_BionicArmItem</defName>
+		<label>Slorg bionic arm</label>
+		<description>A Slorg bionic arm, ready to install by surgery. Better than a natural one, but its nanoprobes whisper to anyone who isn't Slorg, and they can wake.</description>
+		<descriptionHyperlinks>
+			<HediffDef>Slorg_BionicArm</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Slorg_BionicLimb</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Spacer</techLevel>
+		<isTechHediff>true</isTechHediff>
+		<statBases>
+			<MarketValue>1600</MarketValue>
+			<Mass>1</Mass>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>Slorg_InstallBionicArm</defName>
+		<label>install Slorg bionic arm</label>
+		<description>Install a Slorg bionic arm.</description>
+		<workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+		<jobString>Installing Slorg bionic arm.</jobString>
+		<workAmount>2500</workAmount>
+		<addsHediff>Slorg_BionicArm</addsHediff>
+		<appliedOnFixedBodyParts>
+			<li>Shoulder</li>
+		</appliedOnFixedBodyParts>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+		<descriptionHyperlinks>
+			<ThingDef>Slorg_BionicArmItem</ThingDef>
+		</descriptionHyperlinks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_BionicArmItem</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+			<thingDefs>
+				<li>Slorg_BionicArmItem</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_RefurbishBionicArm</defName>
+		<label>refurbish Slorg bionic arm</label>
+		<description>Clean the dead nanoprobes out of a salvaged Slorg bionic and rebuild it as a working Slorg bionic arm.</description>
+		<jobString>Refurbishing Slorg bionic arm.</jobString>
+		<workAmount>12000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<researchPrerequisite>Slorg_ReverseEngineering</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_SalvagedBionic</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Slorg_SalvagedBionic</li>
+				<li>ComponentIndustrial</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicArmItem>1</Slorg_BionicArmItem>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_MakeBionicArm</defName>
+		<label>make Slorg bionic arm</label>
+		<description>Build a Slorg bionic arm from scratch. Only Slorg can work the fabricator.</description>
+		<jobString>Building Slorg bionic arm.</jobString>
+		<workAmount>18000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Slorg_Fabricator</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Plasteel</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicArmItem>1</Slorg_BionicArmItem>
+		</products>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgOnlyRecipe" />
+		</modExtensions>
+	</RecipeDef>
+
+	<ThingDef ParentName="BodyPartBase">
+		<defName>Slorg_BionicLegItem</defName>
+		<label>Slorg bionic leg</label>
+		<description>A Slorg bionic leg, ready to install by surgery. Better than a natural one, but its nanoprobes whisper to anyone who isn't Slorg, and they can wake.</description>
+		<descriptionHyperlinks>
+			<HediffDef>Slorg_BionicLeg</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Slorg_BionicLimb</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Spacer</techLevel>
+		<isTechHediff>true</isTechHediff>
+		<statBases>
+			<MarketValue>1600</MarketValue>
+			<Mass>1</Mass>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>Slorg_InstallBionicLeg</defName>
+		<label>install Slorg bionic leg</label>
+		<description>Install a Slorg bionic leg.</description>
+		<workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+		<jobString>Installing Slorg bionic leg.</jobString>
+		<workAmount>2500</workAmount>
+		<addsHediff>Slorg_BionicLeg</addsHediff>
+		<appliedOnFixedBodyParts>
+			<li>Leg</li>
+		</appliedOnFixedBodyParts>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+		<descriptionHyperlinks>
+			<ThingDef>Slorg_BionicLegItem</ThingDef>
+		</descriptionHyperlinks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_BionicLegItem</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+			<thingDefs>
+				<li>Slorg_BionicLegItem</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_RefurbishBionicLeg</defName>
+		<label>refurbish Slorg bionic leg</label>
+		<description>Clean the dead nanoprobes out of a salvaged Slorg bionic and rebuild it as a working Slorg bionic leg.</description>
+		<jobString>Refurbishing Slorg bionic leg.</jobString>
+		<workAmount>12000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<researchPrerequisite>Slorg_ReverseEngineering</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_SalvagedBionic</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Slorg_SalvagedBionic</li>
+				<li>ComponentIndustrial</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicLegItem>1</Slorg_BionicLegItem>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_MakeBionicLeg</defName>
+		<label>make Slorg bionic leg</label>
+		<description>Build a Slorg bionic leg from scratch. Only Slorg can work the fabricator.</description>
+		<jobString>Building Slorg bionic leg.</jobString>
+		<workAmount>18000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Slorg_Fabricator</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Plasteel</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicLegItem>1</Slorg_BionicLegItem>
+		</products>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgOnlyRecipe" />
+		</modExtensions>
+	</RecipeDef>
+
+	<ThingDef ParentName="BodyPartBase">
+		<defName>Slorg_BionicEyeItem</defName>
+		<label>Slorg bionic eye</label>
+		<description>A Slorg bionic eye, ready to install by surgery. Better than a natural one, but its nanoprobes whisper to anyone who isn't Slorg, and they can wake.</description>
+		<descriptionHyperlinks>
+			<HediffDef>Slorg_BionicEye</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Slorg_BionicEye</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Spacer</techLevel>
+		<isTechHediff>true</isTechHediff>
+		<statBases>
+			<MarketValue>1600</MarketValue>
+			<Mass>1</Mass>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>Slorg_InstallBionicEye</defName>
+		<label>install Slorg bionic eye</label>
+		<description>Install a Slorg bionic eye.</description>
+		<workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+		<jobString>Installing Slorg bionic eye.</jobString>
+		<workAmount>2500</workAmount>
+		<addsHediff>Slorg_BionicEye</addsHediff>
+		<appliedOnFixedBodyParts>
+			<li>Eye</li>
+		</appliedOnFixedBodyParts>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+		<descriptionHyperlinks>
+			<ThingDef>Slorg_BionicEyeItem</ThingDef>
+		</descriptionHyperlinks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_BionicEyeItem</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+			<thingDefs>
+				<li>Slorg_BionicEyeItem</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_RefurbishBionicEye</defName>
+		<label>refurbish Slorg bionic eye</label>
+		<description>Clean the dead nanoprobes out of a salvaged Slorg bionic and rebuild it as a working Slorg bionic eye.</description>
+		<jobString>Refurbishing Slorg bionic eye.</jobString>
+		<workAmount>12000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<researchPrerequisite>Slorg_ReverseEngineering</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_SalvagedBionic</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Slorg_SalvagedBionic</li>
+				<li>ComponentIndustrial</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicEyeItem>1</Slorg_BionicEyeItem>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_MakeBionicEye</defName>
+		<label>make Slorg bionic eye</label>
+		<description>Build a Slorg bionic eye from scratch. Only Slorg can work the fabricator.</description>
+		<jobString>Building Slorg bionic eye.</jobString>
+		<workAmount>18000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Slorg_Fabricator</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Plasteel</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicEyeItem>1</Slorg_BionicEyeItem>
+		</products>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgOnlyRecipe" />
+		</modExtensions>
+	</RecipeDef>
+
+	<ThingDef ParentName="BodyPartBase">
+		<defName>Slorg_BionicEarItem</defName>
+		<label>Slorg bionic ear</label>
+		<description>A Slorg bionic ear, ready to install by surgery. Better than a natural one, but its nanoprobes whisper to anyone who isn't Slorg, and they can wake.</description>
+		<descriptionHyperlinks>
+			<HediffDef>Slorg_BionicEar</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Slorg_BionicEar</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Spacer</techLevel>
+		<isTechHediff>true</isTechHediff>
+		<statBases>
+			<MarketValue>1600</MarketValue>
+			<Mass>1</Mass>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>Slorg_InstallBionicEar</defName>
+		<label>install Slorg bionic ear</label>
+		<description>Install a Slorg bionic ear.</description>
+		<workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+		<jobString>Installing Slorg bionic ear.</jobString>
+		<workAmount>2500</workAmount>
+		<addsHediff>Slorg_BionicEar</addsHediff>
+		<appliedOnFixedBodyParts>
+			<li>Ear</li>
+		</appliedOnFixedBodyParts>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+		<descriptionHyperlinks>
+			<ThingDef>Slorg_BionicEarItem</ThingDef>
+		</descriptionHyperlinks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_BionicEarItem</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+			<thingDefs>
+				<li>Slorg_BionicEarItem</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_RefurbishBionicEar</defName>
+		<label>refurbish Slorg bionic ear</label>
+		<description>Clean the dead nanoprobes out of a salvaged Slorg bionic and rebuild it as a working Slorg bionic ear.</description>
+		<jobString>Refurbishing Slorg bionic ear.</jobString>
+		<workAmount>12000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<researchPrerequisite>Slorg_ReverseEngineering</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_SalvagedBionic</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Slorg_SalvagedBionic</li>
+				<li>ComponentIndustrial</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicEarItem>1</Slorg_BionicEarItem>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_MakeBionicEar</defName>
+		<label>make Slorg bionic ear</label>
+		<description>Build a Slorg bionic ear from scratch. Only Slorg can work the fabricator.</description>
+		<jobString>Building Slorg bionic ear.</jobString>
+		<workAmount>18000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Slorg_Fabricator</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Plasteel</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicEarItem>1</Slorg_BionicEarItem>
+		</products>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgOnlyRecipe" />
+		</modExtensions>
+	</RecipeDef>
+
+	<ThingDef ParentName="BodyPartBase">
+		<defName>Slorg_BionicHeartItem</defName>
+		<label>Slorg bionic heart</label>
+		<description>A Slorg bionic heart, ready to install by surgery. Better than a natural one, but its nanoprobes whisper to anyone who isn't Slorg, and they can wake.</description>
+		<descriptionHyperlinks>
+			<HediffDef>Slorg_BionicHeart</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Slorg_BionicOrgan</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Spacer</techLevel>
+		<isTechHediff>true</isTechHediff>
+		<statBases>
+			<MarketValue>1600</MarketValue>
+			<Mass>1</Mass>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>Slorg_InstallBionicHeart</defName>
+		<label>install Slorg bionic heart</label>
+		<description>Install a Slorg bionic heart.</description>
+		<workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+		<jobString>Installing Slorg bionic heart.</jobString>
+		<workAmount>2500</workAmount>
+		<addsHediff>Slorg_BionicHeart</addsHediff>
+		<appliedOnFixedBodyParts>
+			<li>Heart</li>
+		</appliedOnFixedBodyParts>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+		<descriptionHyperlinks>
+			<ThingDef>Slorg_BionicHeartItem</ThingDef>
+		</descriptionHyperlinks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_BionicHeartItem</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+			<thingDefs>
+				<li>Slorg_BionicHeartItem</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_RefurbishBionicHeart</defName>
+		<label>refurbish Slorg bionic heart</label>
+		<description>Clean the dead nanoprobes out of a salvaged Slorg bionic and rebuild it as a working Slorg bionic heart.</description>
+		<jobString>Refurbishing Slorg bionic heart.</jobString>
+		<workAmount>12000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<researchPrerequisite>Slorg_ReverseEngineering</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_SalvagedBionic</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Slorg_SalvagedBionic</li>
+				<li>ComponentIndustrial</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicHeartItem>1</Slorg_BionicHeartItem>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_MakeBionicHeart</defName>
+		<label>make Slorg bionic heart</label>
+		<description>Build a Slorg bionic heart from scratch. Only Slorg can work the fabricator.</description>
+		<jobString>Building Slorg bionic heart.</jobString>
+		<workAmount>18000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Slorg_Fabricator</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Plasteel</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicHeartItem>1</Slorg_BionicHeartItem>
+		</products>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgOnlyRecipe" />
+		</modExtensions>
+	</RecipeDef>
+
+	<ThingDef ParentName="BodyPartBase">
+		<defName>Slorg_BionicLungItem</defName>
+		<label>Slorg bionic lung</label>
+		<description>A Slorg bionic lung, ready to install by surgery. Better than a natural one, but its nanoprobes whisper to anyone who isn't Slorg, and they can wake.</description>
+		<descriptionHyperlinks>
+			<HediffDef>Slorg_BionicLung</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Slorg_BionicOrgan</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Spacer</techLevel>
+		<isTechHediff>true</isTechHediff>
+		<statBases>
+			<MarketValue>1600</MarketValue>
+			<Mass>1</Mass>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>Slorg_InstallBionicLung</defName>
+		<label>install Slorg bionic lung</label>
+		<description>Install a Slorg bionic lung.</description>
+		<workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+		<jobString>Installing Slorg bionic lung.</jobString>
+		<workAmount>2500</workAmount>
+		<addsHediff>Slorg_BionicLung</addsHediff>
+		<appliedOnFixedBodyParts>
+			<li>Lung</li>
+		</appliedOnFixedBodyParts>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+		<descriptionHyperlinks>
+			<ThingDef>Slorg_BionicLungItem</ThingDef>
+		</descriptionHyperlinks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_BionicLungItem</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+			<thingDefs>
+				<li>Slorg_BionicLungItem</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_RefurbishBionicLung</defName>
+		<label>refurbish Slorg bionic lung</label>
+		<description>Clean the dead nanoprobes out of a salvaged Slorg bionic and rebuild it as a working Slorg bionic lung.</description>
+		<jobString>Refurbishing Slorg bionic lung.</jobString>
+		<workAmount>12000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<researchPrerequisite>Slorg_ReverseEngineering</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_SalvagedBionic</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Slorg_SalvagedBionic</li>
+				<li>ComponentIndustrial</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicLungItem>1</Slorg_BionicLungItem>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_MakeBionicLung</defName>
+		<label>make Slorg bionic lung</label>
+		<description>Build a Slorg bionic lung from scratch. Only Slorg can work the fabricator.</description>
+		<jobString>Building Slorg bionic lung.</jobString>
+		<workAmount>18000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Slorg_Fabricator</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Plasteel</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicLungItem>1</Slorg_BionicLungItem>
+		</products>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgOnlyRecipe" />
+		</modExtensions>
+	</RecipeDef>
+
+	<ThingDef ParentName="BodyPartBase">
+		<defName>Slorg_BionicKidneyItem</defName>
+		<label>Slorg bionic kidney</label>
+		<description>A Slorg bionic kidney, ready to install by surgery. Better than a natural one, but its nanoprobes whisper to anyone who isn't Slorg, and they can wake.</description>
+		<descriptionHyperlinks>
+			<HediffDef>Slorg_BionicKidney</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Slorg_BionicOrgan</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Spacer</techLevel>
+		<isTechHediff>true</isTechHediff>
+		<statBases>
+			<MarketValue>1600</MarketValue>
+			<Mass>1</Mass>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>Slorg_InstallBionicKidney</defName>
+		<label>install Slorg bionic kidney</label>
+		<description>Install a Slorg bionic kidney.</description>
+		<workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+		<jobString>Installing Slorg bionic kidney.</jobString>
+		<workAmount>2500</workAmount>
+		<addsHediff>Slorg_BionicKidney</addsHediff>
+		<appliedOnFixedBodyParts>
+			<li>Kidney</li>
+		</appliedOnFixedBodyParts>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+		<descriptionHyperlinks>
+			<ThingDef>Slorg_BionicKidneyItem</ThingDef>
+		</descriptionHyperlinks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_BionicKidneyItem</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+			<thingDefs>
+				<li>Slorg_BionicKidneyItem</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_RefurbishBionicKidney</defName>
+		<label>refurbish Slorg bionic kidney</label>
+		<description>Clean the dead nanoprobes out of a salvaged Slorg bionic and rebuild it as a working Slorg bionic kidney.</description>
+		<jobString>Refurbishing Slorg bionic kidney.</jobString>
+		<workAmount>12000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<researchPrerequisite>Slorg_ReverseEngineering</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_SalvagedBionic</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Slorg_SalvagedBionic</li>
+				<li>ComponentIndustrial</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicKidneyItem>1</Slorg_BionicKidneyItem>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_MakeBionicKidney</defName>
+		<label>make Slorg bionic kidney</label>
+		<description>Build a Slorg bionic kidney from scratch. Only Slorg can work the fabricator.</description>
+		<jobString>Building Slorg bionic kidney.</jobString>
+		<workAmount>18000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Slorg_Fabricator</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Plasteel</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicKidneyItem>1</Slorg_BionicKidneyItem>
+		</products>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgOnlyRecipe" />
+		</modExtensions>
+	</RecipeDef>
+
+	<ThingDef ParentName="BodyPartBase">
+		<defName>Slorg_BionicLiverItem</defName>
+		<label>Slorg bionic liver</label>
+		<description>A Slorg bionic liver, ready to install by surgery. Better than a natural one, but its nanoprobes whisper to anyone who isn't Slorg, and they can wake.</description>
+		<descriptionHyperlinks>
+			<HediffDef>Slorg_BionicLiver</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Slorg_BionicOrgan</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Spacer</techLevel>
+		<isTechHediff>true</isTechHediff>
+		<statBases>
+			<MarketValue>1600</MarketValue>
+			<Mass>1</Mass>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>Slorg_InstallBionicLiver</defName>
+		<label>install Slorg bionic liver</label>
+		<description>Install a Slorg bionic liver.</description>
+		<workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+		<jobString>Installing Slorg bionic liver.</jobString>
+		<workAmount>2500</workAmount>
+		<addsHediff>Slorg_BionicLiver</addsHediff>
+		<appliedOnFixedBodyParts>
+			<li>Liver</li>
+		</appliedOnFixedBodyParts>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+		<descriptionHyperlinks>
+			<ThingDef>Slorg_BionicLiverItem</ThingDef>
+		</descriptionHyperlinks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_BionicLiverItem</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+			<thingDefs>
+				<li>Slorg_BionicLiverItem</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_RefurbishBionicLiver</defName>
+		<label>refurbish Slorg bionic liver</label>
+		<description>Clean the dead nanoprobes out of a salvaged Slorg bionic and rebuild it as a working Slorg bionic liver.</description>
+		<jobString>Refurbishing Slorg bionic liver.</jobString>
+		<workAmount>12000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<researchPrerequisite>Slorg_ReverseEngineering</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_SalvagedBionic</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Slorg_SalvagedBionic</li>
+				<li>ComponentIndustrial</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicLiverItem>1</Slorg_BionicLiverItem>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_MakeBionicLiver</defName>
+		<label>make Slorg bionic liver</label>
+		<description>Build a Slorg bionic liver from scratch. Only Slorg can work the fabricator.</description>
+		<jobString>Building Slorg bionic liver.</jobString>
+		<workAmount>18000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Slorg_Fabricator</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Plasteel</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicLiverItem>1</Slorg_BionicLiverItem>
+		</products>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgOnlyRecipe" />
+		</modExtensions>
+	</RecipeDef>
+
+	<ThingDef ParentName="BodyPartBase">
+		<defName>Slorg_BionicSpineItem</defName>
+		<label>Slorg bionic spine</label>
+		<description>A Slorg bionic spine, ready to install by surgery. Better than a natural one, but its nanoprobes whisper to anyone who isn't Slorg, and they can wake.</description>
+		<descriptionHyperlinks>
+			<HediffDef>Slorg_BionicSpine</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Slorg_BionicSpine</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Spacer</techLevel>
+		<isTechHediff>true</isTechHediff>
+		<statBases>
+			<MarketValue>1600</MarketValue>
+			<Mass>1</Mass>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>Slorg_InstallBionicSpine</defName>
+		<label>install Slorg bionic spine</label>
+		<description>Install a Slorg bionic spine.</description>
+		<workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+		<jobString>Installing Slorg bionic spine.</jobString>
+		<workAmount>2500</workAmount>
+		<addsHediff>Slorg_BionicSpine</addsHediff>
+		<appliedOnFixedBodyParts>
+			<li>Spine</li>
+		</appliedOnFixedBodyParts>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+		<descriptionHyperlinks>
+			<ThingDef>Slorg_BionicSpineItem</ThingDef>
+		</descriptionHyperlinks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_BionicSpineItem</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+			<thingDefs>
+				<li>Slorg_BionicSpineItem</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_RefurbishBionicSpine</defName>
+		<label>refurbish Slorg bionic spine</label>
+		<description>Clean the dead nanoprobes out of a salvaged Slorg bionic and rebuild it as a working Slorg bionic spine.</description>
+		<jobString>Refurbishing Slorg bionic spine.</jobString>
+		<workAmount>12000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<researchPrerequisite>Slorg_ReverseEngineering</researchPrerequisite>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Slorg_SalvagedBionic</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Slorg_SalvagedBionic</li>
+				<li>ComponentIndustrial</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicSpineItem>1</Slorg_BionicSpineItem>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>Slorg_MakeBionicSpine</defName>
+		<label>make Slorg bionic spine</label>
+		<description>Build a Slorg bionic spine from scratch. Only Slorg can work the fabricator.</description>
+		<jobString>Building Slorg bionic spine.</jobString>
+		<workAmount>18000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Slorg_Fabricator</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Plasteel</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Slorg_BionicSpineItem>1</Slorg_BionicSpineItem>
+		</products>
+		<modExtensions>
+			<li Class="TheSlorg.SlorgOnlyRecipe" />
+		</modExtensions>
+	</RecipeDef>
+
+	<!-- Cut a Slorg bionic out of a patient (usually a captured drone) as salvage. -->
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>Slorg_SalvageBionic</defName>
+		<label>salvage Slorg bionic</label>
+		<description>Cut a Slorg bionic out of the patient for salvage. The part is lost; the bionic comes out damaged and can be refurbished at a fabrication bench.</description>
+		<workerClass>TheSlorg.Recipe_SalvageSlorgBionic</workerClass>
+		<jobString>Salvaging Slorg bionic.</jobString>
+		<workAmount>2500</workAmount>
+		<targetsBodyPart>true</targetsBodyPart>
+		<isViolation>true</isViolation>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<!-- The Slorg fabricator: only Slorg can work it. -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>Slorg_Fabricator</defName>
+		<label>Slorg fabricator</label>
+		<description>A Slorg fabrication node: nanoprobe vats and assembly arms that build Slorg bionics from plasteel and advanced components. Only Slorg (drones, freed queens, disconnected drones) can work it; its interface is the collective's own.</description>
+		<thingClass>Building_WorkTable</thingClass>
+		<graphicData>
+			<texPath>Things/Building/Slorg_Fabricator</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(3,1)</drawSize>
+		</graphicData>
+		<size>(3,1)</size>
+		<rotatable>false</rotatable>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>50</pathCost>
+		<fillPercent>0.5</fillPercent>
+		<castEdgeShadows>true</castEdgeShadows>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		<surfaceType>Item</surfaceType>
+		<designationCategory>Production</designationCategory>
+		<researchPrerequisites>
+			<li>Slorg_ReverseEngineering</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<costList>
+			<Steel>150</Steel>
+			<Plasteel>60</Plasteel>
+			<ComponentSpacer>4</ComponentSpacer>
+		</costList>
+		<statBases>
+			<MaxHitPoints>300</MaxHitPoints>
+			<WorkToBuild>9000</WorkToBuild>
+			<Flammability>0</Flammability>
+			<Mass>60</Mass>
+		</statBases>
+		<inspectorTabs>
+			<li>ITab_Bills</li>
+		</inspectorTabs>
+		<building>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+		</building>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>300</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Glower">
+				<glowRadius>3</glowRadius>
+				<glowColor>(80,220,100,0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+</Defs>

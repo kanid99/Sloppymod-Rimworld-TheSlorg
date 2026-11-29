@@ -198,6 +198,7 @@ namespace TheSlorg
                     }
                 }
                 SlorgImplants.UpdateSkillBonus(pawn);
+                InertNanoprobes.Tick(pawn, SlorgDefOf.Slorg_Collective.refreshIntervalTicks);
                 if (!SlorgUtility.IsLinkedDrone(pawn))
                 {
                     SlorgUtility.NanoprobeSlowHeal(pawn, SlorgDefOf.Slorg_Collective.refreshIntervalTicks);

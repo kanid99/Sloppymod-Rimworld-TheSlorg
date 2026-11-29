@@ -59,6 +59,12 @@ namespace TheSlorg
         /// <summary>Severity every open wound on a queen heals per hour. A bad gunshot (~15-30) closes in 1-2 hours.</summary>
         public float queenWoundHealPerHour = 15f;
 
+        /// <summary>Non-Slorg carrying Slorg implants or bionics: mean days until their nanoprobes wake as an inert
+        /// infection, how fast it grows per day while the tech is still in them (1 = drone), and how fast it dies back without it.</summary>
+        public float inertContractMtbDays = 30f;
+        public float inertGrowthPerDay = 0.1f;
+        public float inertDecayPerDay = 0.25f;
+
         /// <summary>Hours a queen's nanoprobes take to grow one implant.</summary>
         public float implantGrowthHours = 6f;
 

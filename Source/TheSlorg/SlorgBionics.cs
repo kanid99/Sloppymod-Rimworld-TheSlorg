@@ -9,6 +9,9 @@ namespace TheSlorg
     public class SlorgBionicExtension : DefModExtension
     {
         public List<BodyPartDef> parts = new List<BodyPartDef>();
+
+        /// <summary>The item version, made at the fabricator or refurbished from salvage and installed by surgery.</summary>
+        public ThingDef item;
     }
 
     /// <summary>

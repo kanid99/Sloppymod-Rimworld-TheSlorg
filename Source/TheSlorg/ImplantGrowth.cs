@@ -46,7 +46,7 @@ namespace TheSlorg
             if (grown != null && record != null && grown.GetModExtension<SlorgBionicExtension>() != null)
             {
                 SlorgBionics.Replace(pawn, grown, record);
-                Messages.Message($"{pawn.LabelShortCap}'s nanoprobes have replaced her {record.Label} with {grown.labelNoun ?? grown.label}.", pawn, MessageTypeDefOf.PositiveEvent);
+                Messages.Message($"{pawn.LabelShortCap}'s nanoprobes have replaced their {record.Label} with {grown.labelNoun ?? grown.label}.", pawn, MessageTypeDefOf.PositiveEvent);
             }
             else if (grown == SlorgDefOf.Slorg_CollectiveImplant)
             {
@@ -78,7 +78,9 @@ namespace TheSlorg
     {
         public static HediffComp_ImplantGrowth Growing(Pawn pawn)
         {
-            return pawn.health.hediffSet.GetFirstHediffOfDef(SlorgDefOf.Slorg_ImplantGrowth)?.TryGetComp<HediffComp_ImplantGrowth>();
+            HediffSet set = pawn.health.hediffSet;
+            return (set.GetFirstHediffOfDef(SlorgDefOf.Slorg_ImplantGrowth) ?? set.GetFirstHediffOfDef(SlorgDefOf.Slorg_ImplantGrowthDrone))
+                ?.TryGetComp<HediffComp_ImplantGrowth>();
         }
 
         /// <summary>The queen's implant set, minus the control implant (the hive grows that one, not her) and what she already has.</summary>
@@ -111,7 +113,9 @@ namespace TheSlorg
 
         public static void Start(Pawn pawn, ImplantEntry entry, float hours, BodyPartRecord record = null)
         {
-            Hediff hediff = HediffMaker.MakeHediff(SlorgDefOf.Slorg_ImplantGrowth, pawn);
+            // A queen grows tech without slowing down; anyone else is weakened while it grows.
+            HediffDef growthDef = SlorgUtility.HasQueenGene(pawn) ? SlorgDefOf.Slorg_ImplantGrowth : SlorgDefOf.Slorg_ImplantGrowthDrone;
+            Hediff hediff = HediffMaker.MakeHediff(growthDef, pawn);
             HediffComp_ImplantGrowth comp = hediff.TryGetComp<HediffComp_ImplantGrowth>();
             comp.implant = entry.hediff;
             comp.part = entry.part;
@@ -142,6 +146,43 @@ namespace TheSlorg
                 : $"Expand the collective to level {next} ({drones} drones, {risk}{psylink}; {hours:0} h)";
             ImplantEntry entry = new ImplantEntry { hediff = SlorgDefOf.Slorg_CollectiveImplant, part = SlorgDefOf.Brain };
             return new FloatMenuOption(label, () => Start(queen, entry, hours));
+        }
+
+        /// <summary>Drones (and disconnected drones) can grow Slorg bionics too, but are weakened while one grows.</summary>
+        public static bool CanGrowBionics(Pawn pawn)
+        {
+            return pawn.IsColonistPlayerControlled && !SlorgUtility.HasQueenGene(pawn)
+                && pawn.genes != null && pawn.genes.HasActiveGene(SlorgDefOf.Slorg_Nanoprobes);
+        }
+
+        public static Command_Action DroneCommand(Pawn pawn)
+        {
+            HediffComp_ImplantGrowth growing = Growing(pawn);
+            Command_Action command = new Command_Action
+            {
+                defaultLabel = "Grow bionic",
+                defaultDesc = $"Have {pawn.LabelShortCap}'s nanoprobes replace one of their body parts with a Slorg bionic. "
+                    + $"It takes about {SlorgDefOf.Slorg_Collective.implantGrowthHours:0} hours, one at a time. While it grows, the work drains them: "
+                    + "they're slower and less sharp until it's done.",
+                icon = ContentFinder<Texture2D>.Get("UI/Icons/Genes/Slorg_Nanoprobes"),
+                action = () =>
+                {
+                    List<FloatMenuOption> options = SlorgBionics.Options(pawn)
+                        .Select(o => new FloatMenuOption($"{o.def.LabelCap} ({o.part.Label})",
+                            () => Start(pawn, new ImplantEntry { hediff = o.def }, SlorgDefOf.Slorg_Collective.implantGrowthHours, o.part)))
+                        .ToList();
+                    Find.WindowStack.Add(new FloatMenu(options));
+                }
+            };
+            if (growing != null)
+            {
+                command.Disable($"Already growing {growing.implant?.label} ({growing.Progress.ToStringPercent()}).");
+            }
+            else if (!SlorgBionics.Options(pawn).Any())
+            {
+                command.Disable("Every part that can be replaced already has a Slorg bionic.");
+            }
+            return command;
         }
 
         public static Command_Action Command(Pawn queen)

@@ -30,4 +30,28 @@
 		</stages>
 	</ThoughtDef>
 
+	<!-- A non-Slorg carrying Slorg implants or bionics hears the collective. Louder once inert nanoprobes wake. -->
+	<ThoughtDef>
+		<defName>Slorg_HearsTheCall</defName>
+		<workerClass>TheSlorg.ThoughtWorker_HearsTheCall</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>whispers of the collective</label>
+				<description>My Slorg tech hums at the edge of hearing. Sometimes it sounds like voices.</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+			<li>
+				<label>the call grows louder</label>
+				<description>The voices are clearer now. They want me to come home. I don't have a home with them... do I?</description>
+				<baseMoodEffect>-10</baseMoodEffect>
+			</li>
+			<li>
+				<label>the call is deafening</label>
+				<description>I can barely hear my own thoughts over the collective. It would be so easy to stop resisting.</description>
+				<baseMoodEffect>-18</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
 </Defs>
