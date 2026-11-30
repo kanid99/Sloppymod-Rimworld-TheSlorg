@@ -13,8 +13,9 @@ namespace TheSlorg
     ///
     /// "Disease" is worked out once, from what the game has loaded, so it covers vanilla, the DLCs and other mods:
     /// anything the body builds immunity to (flu, plague, malaria, infections...), anything a disease event can
-    /// give (gut worms, mechanites...), anything on the collective's diseaseCures list, and anything whose label
-    /// contains one of its diseaseLabelMatches words.
+    /// give (gut worms, mechanites...), anything marked as an infection or as making the pawn feel sick (food
+    /// poisoning...), anything on the collective's diseaseCures or diseaseNames lists, and anything whose label
+    /// contains one of its diseaseLabelMatches words. The Slorg's own conditions (Slorg_*) never count.
     /// </summary>
     public static class SlorgDiseases
     {
@@ -35,7 +36,11 @@ namespace TheSlorg
             SlorgCollectiveDef settings = SlorgDefOf.Slorg_Collective;
             foreach (HediffDef def in DefDatabase<HediffDef>.AllDefsListForReading)
             {
-                if (def.CompProps<HediffCompProperties_Immunizable>() != null)
+                if (def.defName.StartsWith("Slorg_"))
+                {
+                    continue;
+                }
+                if (def.CompProps<HediffCompProperties_Immunizable>() != null || def.isInfection || def.makesSickThought)
                 {
                     diseases.Add(def);
                     continue;
@@ -51,6 +56,17 @@ namespace TheSlorg
                 if (incident.diseaseIncident != null)
                 {
                     diseases.Add(incident.diseaseIncident);
+                }
+            }
+            if (settings.diseaseNames != null)
+            {
+                foreach (string name in settings.diseaseNames)
+                {
+                    HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(name);
+                    if (def != null)
+                    {
+                        diseases.Add(def);
+                    }
                 }
             }
             if (settings.diseaseCures != null)
