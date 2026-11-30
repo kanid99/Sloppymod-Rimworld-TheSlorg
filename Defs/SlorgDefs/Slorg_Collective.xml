@@ -121,6 +121,20 @@
 			<li>aphasia</li>
 			<li>abasia</li>
 		</diseaseLabelMatches>
+		<!-- ...and these by name. Unlike diseaseCures, names from a DLC or mod that isn't loaded are skipped. -->
+		<diseaseNames>
+			<li>ParalyticAbasia</li>
+			<li>WoundInfection</li>
+			<li>FoodPoisoning</li>
+			<li>GutWorms</li>
+			<li>MuscleParasites</li>
+			<li>FibrousMechanites</li>
+			<li>SensoryMechanites</li>
+			<li>LungRot</li>
+			<li>LungRotExposure</li>
+			<li>BloodRot</li>
+			<li>Scaria</li>
+		</diseaseNames>
 		<shareableTraits>
 			<li><def>Industriousness</def><degree>1</degree></li>  <!-- industrious -->
 			<li><def>Industriousness</def><degree>2</degree></li>  <!-- hard worker -->

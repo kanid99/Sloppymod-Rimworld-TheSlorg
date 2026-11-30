@@ -132,6 +132,12 @@ namespace TheSlorg
         /// <summary>Also a disease to a Slorg: any condition whose label contains one of these (lower case).</summary>
         public List<string> diseaseLabelMatches = new List<string>();
 
+        /// <summary>
+        /// Also a disease to a Slorg, by defName. Unlike diseaseCures, names that don't exist (a DLC or mod that isn't
+        /// loaded) are simply skipped, so this list can name DLC diseases safely.
+        /// </summary>
+        public List<string> diseaseNames = new List<string>();
+
         /// <summary>Traits a drone can share with the whole collective. A trait only spreads while a drone that naturally has it is linked.</summary>
         public List<ShareableTrait> shareableTraits = new List<ShareableTrait>();
 
