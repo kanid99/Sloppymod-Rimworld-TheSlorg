@@ -149,17 +149,6 @@ Genes are only the biology. **All Slorg technology is implants** (section 9). Th
 - [ ] Shoot off a disconnected drone's arm (or use the dev tool to remove a part). Within a couple of days it has *Slorg prosthetic* on that arm and full use of it.
 - [ ] Remove a part from an enemy drone during a raid: the prosthetic appears within seconds.
 
-## 4a-2. Disease immunity
-
-**How it works**
-- Any pawn with **Slorg genes** (drones, queens, thralls, disconnected drones, bound drones; also someone at stage 2 of an infection) is **immune to disease**. New diseases are blocked the moment they'd be added, and existing ones are removed within a few seconds (with a message for your pawns).
-- A disease is: anything a disease incident gives, anything the game marks as an infection or as making the pawn feel sick, plus the `extraDiseases` list in `Slorg_Collective.xml` (paralytic abasia, wound infection, flu, plague, malaria, sleeping sickness, gut worms, muscle parasites, mechanites, lung rot, blood rot, food poisoning, scaria). The Slorg's own nanoprobe conditions are never touched.
-
-**Test:**
-- [ ] Dev: give a disconnected drone or freed queen *paralytic abasia* (or flu). It's gone within seconds, with a message.
-- [ ] A disease incident that would hit a Slorg colonist doesn't stick to them.
-- [ ] Shoot a Slorg and leave the wound untended: no wound infection.
-
 ## 4b. Designations and adaptive physiology
 
 **How it works**

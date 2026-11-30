@@ -184,6 +184,8 @@ namespace TheSlorg
                     SlorgUtility.MakeFemale(pawn);
                 }
                 SlorgUtility.MaintainTiara(pawn);
+                // Every Slorg is immune to disease; anything caught before that is wiped out here.
+                SlorgDiseases.CureAll(pawn);
                 SlorgUtility.QueenFastHeal(pawn, SlorgDefOf.Slorg_Collective.refreshIntervalTicks);
                 if (QueenMood.IsHiveQueen(pawn))
                 {
@@ -199,7 +201,6 @@ namespace TheSlorg
                 }
                 SlorgImplants.UpdateSkillBonus(pawn);
                 InertNanoprobes.Tick(pawn, SlorgDefOf.Slorg_Collective.refreshIntervalTicks);
-                SlorgDiseaseImmunity.Cure(pawn);
                 if (!SlorgUtility.IsLinkedDrone(pawn))
                 {
                     SlorgUtility.NanoprobeSlowHeal(pawn, SlorgDefOf.Slorg_Collective.refreshIntervalTicks);

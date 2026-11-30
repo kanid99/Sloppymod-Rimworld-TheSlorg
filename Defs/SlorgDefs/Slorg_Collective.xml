@@ -104,25 +104,6 @@
 		<nanoprobeSlowCureMtbDays>3</nanoprobeSlowCureMtbDays>
 		<!-- ...and replace one lost body part with a Slorg prosthetic every couple of days. Linked drones do it at once. -->
 		<nanoprobeLimbMtbDays>2</nanoprobeLimbMtbDays>
-		<!-- Slorg (anyone with Slorg genes) are immune to disease: anything a disease incident gives, anything marked
-		     as an infection or as making the pawn feel sick, and these. Missing names (inactive DLC) are skipped. -->
-		<extraDiseases>
-			<li>ParalyticAbasia</li>
-			<li>WoundInfection</li>
-			<li>Flu</li>
-			<li>Plague</li>
-			<li>Malaria</li>
-			<li>SleepingSickness</li>
-			<li>GutWorms</li>
-			<li>MuscleParasites</li>
-			<li>FibrousMechanites</li>
-			<li>SensoryMechanites</li>
-			<li>LungRot</li>
-			<li>LungRotExposure</li>
-			<li>BloodRot</li>
-			<li>FoodPoisoning</li>
-			<li>Scaria</li>
-		</extraDiseases>
 		<nanoprobeCures>
 			<li>Alzheimers</li>
 			<li>Dementia</li>
@@ -133,6 +114,13 @@
 			<li>Asthma</li>
 			<li>Carcinoma</li>
 		</nanoprobeCures>
+		<!-- Every Slorg is immune to disease and is cured of any they carry. Found automatically: anything the body
+		     builds immunity to (flu, plague, malaria, infections...) and anything a disease event gives (gut worms,
+		     mechanites...). These catch the rest, from any mod, by name: -->
+		<diseaseLabelMatches>
+			<li>aphasia</li>
+			<li>abasia</li>
+		</diseaseLabelMatches>
 		<shareableTraits>
 			<li><def>Industriousness</def><degree>1</degree></li>  <!-- industrious -->
 			<li><def>Industriousness</def><degree>2</degree></li>  <!-- hard worker -->
