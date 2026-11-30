@@ -187,9 +187,9 @@ namespace TheSlorg
                 // Every Slorg is immune to disease; anything caught before that is wiped out here.
                 SlorgDiseases.CureAll(pawn);
                 SlorgUtility.QueenFastHeal(pawn, SlorgDefOf.Slorg_Collective.refreshIntervalTicks);
-                if (QueenMood.IsHiveQueen(pawn))
+                if (QueenMood.IsCollectiveMind(pawn))
                 {
-                    // Anything bad she picked up before the hive took hold of her mood is gone.
+                    // Anything bad they picked up before the collective took hold of their mood is gone.
                     MemoryThoughtHandler memories = pawn.needs?.mood?.thoughts?.memories;
                     if (memories != null)
                     {
@@ -344,7 +344,9 @@ namespace TheSlorg
             }
             foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned.ToList())
             {
+                // Only free Slorg hear the call: a drone bound to a queen already has one.
                 if (pawn.Downed || pawn.InMentalState || !SlorgImplants.HasAnyImplant(pawn)
+                    || CaptiveQueen.IsBound(pawn)
                     || (pawn.genes != null && pawn.genes.HasActiveGene(SlorgDefOf.Slorg_LiberatedSovereign)))
                 {
                     continue;
